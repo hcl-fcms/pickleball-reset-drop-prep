@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="zh-HK" data-theme="light" data-size="normal">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>匹克球課前預習與課堂手冊｜Reset &amp; Drop 專項突破</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --surface: #ffffff;
+    --surface-2: #eff4f9;
+    --border: #d5dde7;
+    --text: #16202a;
+    --muted: #526171;
+    --blue: #1d4ed8;
+    --blue-solid: #1d4ed8;
+    --blue-dim: rgba(29, 78, 216, 0.09);
+    --green: #15803d;
+    --green-solid: #15803d;
+    --green-dim: rgba(21, 128, 61, 0.10);
+    --amber: #b45309;
+    --amber-dim: rgba(180, 83, 9, 0.10);
+    --red: #b91c1c;
+    --red-dim: rgba(185, 28, 28, 0.09);
+    --cyan: #0369a1;
+    --cyan-dim: rgba(3, 105, 161, 0.10);
+    --shadow: 0 8px 24px rgba(15, 23, 42, 0.10);
+    --radius: 14px;
+    --base-font: 15px;
+  }
+  [data-theme="dark"] {
+    --bg: #0f1419;
+    --surface: #171e26;
+    --surface-2: #1f2933;
+    --border: #2e3b48;
+    --text: #e6edf3;
+    --muted: #98a6b5;
+    --blue: #60a5fa;
+    --blue-solid: #2563eb;
+    --blue-dim: rgba(96, 165, 250, 0.16);
+    --green: #4ade80;
+    --green-solid: #15803d;
+    --green-dim: rgba(74, 222, 128, 0.14);
+    --amber: #fbbf24;
+    --amber-dim: rgba(251, 191, 36, 0.14);
+    --red: #f87171;
+    --red-dim: rgba(248, 113, 113, 0.15);
+    --cyan: #38bdf8;
+    --cyan-dim: rgba(56, 189, 248, 0.15);
+    --shadow: 0 8px 26px rgba(0, 0, 0, 0.36);
+  }
+  [data-size="large"] { --base-font: 17px; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    font-size: var(--base-font); line-height: 1.56;
+  }
+  button, a, select, input, textarea { font-family: inherit; font-size: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 8px; }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+
+  .notice {
+    display: none; background: var(--amber-dim); border-bottom: 1px solid var(--amber);
+    color: var(--amber); padding: 9px 14px; font-size: 0.86em; text-align: center;
+  }
+  .notice.show { display: block; }
+
+  header {
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 14px 16px;
+  }
+  .header-inner {
+    max-width: 920px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px;
+  }
+  .eyebrow {
+    display: inline-block; font-size: 0.78em; font-weight: 800; letter-spacing: 0.03em;
+    color: var(--blue); background: var(--blue-dim); padding: 2px 9px; border-radius: 999px; margin-bottom: 5px;
+  }
+  .brand h1 { margin: 0; font-size: 1.24em; font-weight: 800; line-height: 1.3; }
+  .brand .sub { font-size: 0.86em; color: var(--muted); margin-top: 3px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    padding: 7px 12px; min-height: 40px; border-radius: 10px;
+    font-size: 0.86em; font-weight: 700; text-decoration: none; white-space: nowrap;
+  }
+  .btn:hover { border-color: var(--blue); }
+  .btn.primary { background: var(--blue-solid); border-color: var(--blue-solid); color: #fff; }
+  .btn.success { background: var(--green-solid); border-color: var(--green-solid); color: #fff; }
+  .btn.warn { background: var(--amber-dim); border-color: var(--amber); color: var(--amber); }
+  .btn.danger { background: var(--red-dim); border-color: var(--red); color: var(--red); }
+  .btn.sm { min-height: 36px; padding: 5px 10px; font-size: 0.82em; }
+  .btn.big { min-height: 48px; padding: 10px 14px; font-size: 0.96em; font-weight: 800; }
+  .btn.grow { flex: 1 1 120px; }
+
+  .sticky-strip {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  }
+  .strip-inner {
+    max-width: 920px; margin: 0 auto; padding: 9px 14px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .view-tabs { display: flex; gap: 7px; flex-wrap: wrap; }
+  .view-tab {
+    flex: 1 1 200px; min-height: 42px;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    padding: 8px 12px; border-radius: 10px; font-size: 0.9em; font-weight: 800;
+  }
+  .view-tab[aria-selected="true"] {
+    background: var(--blue-solid); border-color: var(--blue-solid); color: #fff;
+  }
+  .mode-seg {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface-2);
+  }
+  .mode-seg button {
+    border: 0; border-right: 1px solid var(--border);
+    background: transparent; color: var(--muted);
+    padding: 7px 6px; min-height: 38px; font-size: 0.82em; font-weight: 700;
+  }
+  .mode-seg button:last-child { border-right: 0; }
+  .mode-seg button[aria-pressed="true"] { background: var(--blue-dim); color: var(--blue); font-weight: 800; }
+
+  main.wrap { max-width: 920px; margin: 0 auto; padding: 14px 14px 118px; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 15px 16px; margin-bottom: 14px;
+  }
+  .card h2 { margin: 0 0 6px; font-size: 1.12em; font-weight: 800; }
+  .card-sub { color: var(--muted); font-size: 0.87em; margin: 0 0 10px; }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 9px; border-radius: 999px; font-size: 0.78em; font-weight: 700;
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+  }
+  .badge.blue { background: var(--blue-dim); border-color: var(--blue); color: var(--blue); }
+  .badge.green { background: var(--green-dim); border-color: var(--green); color: var(--green); }
+  .badge.amber { background: var(--amber-dim); border-color: var(--amber); color: var(--amber); }
+  .badge.cyan { background: var(--cyan-dim); border-color: var(--cyan); color: var(--cyan); }
+
+  .progress-wrap { margin-top: 10px; }
+  .progress-meta {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+    font-size: 0.85em; color: var(--muted); margin-bottom: 5px; font-weight: 700;
+  }
+  .progress-bar { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+  .progress-fill { height: 100%; background: var(--green-solid); width: 0%; transition: width .2s ease; }
+
+  /* Section 1: 10-min prep */
+  .prep-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+  .prep-tile {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .prep-tile.is-done { border-color: var(--green); background: var(--green-dim); }
+  .prep-tile-head {
+    display: flex; align-items: flex-start; gap: 8px; font-weight: 800; font-size: 0.92em; line-height: 1.35; cursor: pointer;
+  }
+  .prep-tile-head input { width: 19px; height: 19px; accent-color: var(--green-solid); flex-shrink: 0; margin-top: 2px; }
+  .prep-tile-desc { font-size: 0.84em; color: var(--muted); margin: 0; }
+  .prep-checks { display: grid; grid-template-columns: 1fr; gap: 7px; margin-top: 12px; }
+  .prep-check-row {
+    display: flex; align-items: center; gap: 9px;
+    padding: 9px 11px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface-2); font-size: 0.88em; font-weight: 600; cursor: pointer; min-height: 44px;
+  }
+  .prep-check-row input { width: 19px; height: 19px; accent-color: var(--green-solid); flex-shrink: 0; }
+  .prep-check-row.is-done { border-color: var(--green); background: var(--green-dim); color: var(--green); }
+  .grip-note {
+    margin-top: 11px; padding: 9px 12px; border-radius: 10px;
+    background: var(--cyan-dim); border-left: 4px solid var(--cyan);
+    font-size: 0.85em;
+  }
+
+  /* Section 2: Court SVG */
+  .court-wrap {
+    margin-top: 8px; display: grid; grid-template-columns: minmax(260px, 440px) 1fr; gap: 14px; align-items: center;
+  }
+  .court-svg { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); }
+  .legend-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.88em; }
+  .legend-list li { display: flex; align-items: flex-start; gap: 8px; }
+  .dot { width: 14px; height: 14px; border-radius: 4px; flex-shrink: 0; margin-top: 4px; }
+
+  /* Section 3: Glossary */
+  details.fold-card summary {
+    cursor: pointer; font-weight: 800; font-size: 1.04em; min-height: 40px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .glossary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 10px; }
+  .gloss-item {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+  }
+  .gloss-item strong { display: block; font-size: 0.9em; color: var(--blue); margin-bottom: 3px; }
+  .gloss-item span { font-size: 0.84em; color: var(--text); }
+
+  /* Hero metrics inside timeline */
+  .hero {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 15px 16px; margin-bottom: 14px;
+  }
+  .hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: flex-start; }
+  .hero h2 { margin: 0; font-size: 1.15em; font-weight: 800; }
+  .hero .sub { font-size: 0.86em; color: var(--muted); margin-top: 3px; }
+  .hard-metrics {
+    margin-top: 11px; padding: 10px 12px; border-radius: 10px;
+    background: var(--amber-dim); border-left: 4px solid var(--amber); font-size: 0.89em;
+  }
+  .hard-metrics ul { margin: 5px 0 0; padding-left: 18px; }
+  .hard-metrics li { margin: 3px 0; }
+  .session-bar {
+    margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 8px 11px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); font-size: 0.84em;
+  }
+  .flex-note {
+    margin-top: 9px; font-size: 0.82em; color: var(--muted);
+  }
+
+  /* Timeline blocks */
+  .block {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 14px 15px; margin-bottom: 12px;
+  }
+  .block.is-done { border-color: var(--green); }
+  .block.is-running { border-color: var(--cyan); box-shadow: 0 0 0 2px var(--cyan-dim); }
+  .block-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .block-title-row { display: flex; align-items: flex-start; gap: 10px; flex: 1 1 260px; }
+  .done-check {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; min-height: 36px;
+    border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border);
+    cursor: pointer; font-size: 0.8em; font-weight: 700; color: var(--muted); flex-shrink: 0;
+  }
+  .done-check input { width: 19px; height: 19px; accent-color: var(--green-solid); margin: 0; }
+  .done-check.checked { background: var(--green-dim); border-color: var(--green); color: var(--green); }
+  .block h3 { margin: 0; font-size: 1.03em; font-weight: 800; line-height: 1.35; }
+  .block-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+
+  .timer-box {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 6px 8px;
+  }
+  .timer-clock {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 1.15em; font-weight: 800; min-width: 58px; text-align: center;
+  }
+  .cue-strip {
+    margin-top: 10px; padding: 7px 11px; border-radius: 9px;
+    background: var(--blue-dim); border-left: 4px solid var(--blue);
+    font-size: 0.9em; font-weight: 700;
+  }
+  .drill-body { margin-top: 9px; font-size: 0.92em; }
+  .drill-why { margin-top: 6px; font-size: 0.86em; color: var(--muted); }
+  .observe-box {
+    margin-top: 8px; padding: 7px 10px; border-radius: 9px;
+    background: var(--green-dim); border: 1px solid var(--green); font-size: 0.86em;
+  }
+
+  /* View mode visibility */
+  body[data-view="prep"] .court-only { display: none !important; }
+  body[data-view="court"] .prep-only { display: none !important; }
+
+  .gate-panel {
+    margin-top: 11px; padding: 11px 12px; border-radius: 11px;
+    background: var(--surface-2); border: 1px solid var(--border);
+  }
+  .gate-panel.passed { border-color: var(--green); background: var(--green-dim); }
+  .gate-top {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px;
+    font-size: 0.86em; font-weight: 700;
+  }
+  .gate-score { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--blue); font-weight: 800; }
+  .gate-panel.passed .gate-score { color: var(--green); }
+  .gate-btns { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; align-items: center; }
+  .game-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; }
+  .game-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 8px 13px; min-height: 44px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--text); font-weight: 700; font-size: 0.88em; cursor: pointer;
+  }
+  .game-pill input { width: 18px; height: 18px; accent-color: var(--green-solid); }
+  .game-pill.checked { border-color: var(--green); background: var(--green-dim); color: var(--green); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    padding: 7px 11px; min-height: 40px; border-radius: 9px; font-size: 0.84em; text-align: left;
+  }
+  .chip:hover { border-color: var(--blue); background: var(--blue-dim); }
+  .chip.is-playing { border-color: var(--cyan); background: var(--cyan-dim); }
+  .chip .ts {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.88em; font-weight: 800; color: var(--blue);
+    background: var(--blue-dim); padding: 1px 6px; border-radius: 5px;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+  .field label { display: block; font-size: 0.82em; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  input[type="text"], select, textarea {
+    width: 100%; background: var(--bg); color: var(--text);
+    border: 1px solid var(--border); border-radius: 9px;
+    padding: 9px 11px; min-height: 44px; font-size: 0.92em;
+  }
+  textarea { min-height: 68px; resize: vertical; }
+  .log-item {
+    border-top: 1px solid var(--border); padding: 10px 0; font-size: 0.88em;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+  }
+
+  footer.site-footer {
+    max-width: 920px; margin: 12px auto 0; padding: 14px 16px 36px;
+    border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82em; line-height: 1.6;
+  }
+
+  /* YouTube Drawer */
+  .drawer {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+    background: var(--surface); border-top: 2px solid var(--blue);
+    box-shadow: 0 -10px 34px rgba(0, 0, 0, 0.35);
+    transform: translateY(105%); transition: transform .22s ease;
+    max-height: 85vh; overflow-y: auto;
+  }
+  .drawer.open { transform: translateY(0); }
+  .drawer-inner { max-width: 920px; margin: 0 auto; padding: 12px 14px calc(14px + env(safe-area-inset-bottom)); }
+  .drawer-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .drawer-grid { display: grid; grid-template-columns: minmax(280px, 56%) 1fr; gap: 14px; align-items: start; }
+  .video-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 10px; overflow: hidden; }
+  #yt-slot, #yt-slot iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .player-err {
+    position: absolute; inset: 0; background: rgba(15, 20, 25, 0.94); color: #fecaca;
+    padding: 16px; display: none; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; gap: 8px; font-size: 0.88em;
+  }
+  .player-err.show { display: flex; }
+  .toggle-label {
+    display: inline-flex; align-items: center; gap: 5px; font-size: 0.8em; color: var(--muted);
+    padding: 5px 9px; min-height: 36px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--surface-2); cursor: pointer;
+  }
+  .toggle-label input { width: 15px; height: 15px; accent-color: var(--blue-solid); }
+
+  .float-timer {
+    display: none; position: fixed; right: 14px; bottom: 16px; z-index: 60;
+    background: var(--surface); border: 2px solid var(--cyan); border-radius: 999px;
+    padding: 8px 14px; box-shadow: var(--shadow); align-items: center; gap: 10px; font-size: 0.86em; font-weight: 800;
+  }
+  .float-timer.show { display: flex; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%);
+    background: #111827; color: #f9fafb; border: 1px solid #374151;
+    padding: 10px 14px; border-radius: 10px; font-size: 0.86em; box-shadow: var(--shadow);
+    z-index: 95; display: none; align-items: center; gap: 10px; max-width: calc(100vw - 24px);
+  }
+  .toast.show { display: flex; }
+
+  @media (max-width: 780px) {
+    .prep-grid, .glossary-grid, .court-wrap, .grid-2, .drawer-grid { grid-template-columns: 1fr; }
+    .mode-seg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mode-seg button:nth-child(2) { border-right: 0; }
+    .mode-seg button:nth-child(1), .mode-seg button:nth-child(2) { border-bottom: 1px solid var(--border); }
+    .btn, .chip, .view-tab, .game-pill { min-height: 44px; }
+  }
+</style>
+</head>
+<body data-view="prep">
+
+<div id="fileWarn" class="notice" role="alert">
+  偵測到本機檔案模式（<code>file://</code>）：YouTube 內嵌可能無法播放，建議使用線上網址或 <code>start-local.bat</code>，亦可直接按「喺 YouTube 開啟」。
+</div>
+<div id="storageWarn" class="notice" role="alert">
+  瀏覽器封鎖了本機儲存，目前使用暫存模式；離開前建議按右上角「匯出備份」。
+</div>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <span class="eyebrow">學員課前預習與課堂手冊</span>
+      <h1>匹克球課前預習｜Reset &amp; Drop 專項突破</h1>
+      <div class="sub">2 小時實戰課程（110 分實打＋10 分換場緩衝）· 點擊時間碼即看示範 · 進度只存於你部裝置</div>
+    </div>
+    <div class="toolbar">
+      <button type="button" class="btn sm" id="themeBtn">深色模式</button>
+      <button type="button" class="btn sm" id="sizeBtn">大字體</button>
+      <button type="button" class="btn sm" id="soundBtn">提示音：開</button>
+      <button type="button" class="btn sm" id="testSoundBtn">測試提示音</button>
+      <button type="button" class="btn sm" id="exportBtn">匯出備份</button>
+      <label class="btn sm" for="importFile" style="margin:0;">匯入</label>
+      <input type="file" id="importFile" accept=".json,application/json" class="sr-only" />
+    </div>
+  </div>
+</header>
+
+<div class="sticky-strip">
+  <div class="strip-inner">
+    <div class="view-tabs" role="tablist" aria-label="閱讀與計時模式切換" id="viewTablist">
+      <button type="button" class="view-tab" id="vtab-prep" role="tab" aria-controls="mainPanel" aria-selected="true" tabindex="0" data-view="prep">課前預習（精簡閱讀）</button>
+      <button type="button" class="view-tab" id="vtab-court" role="tab" aria-controls="mainPanel" aria-selected="false" tabindex="-1" data-view="court">課堂／自練計時（完整工具）</button>
+    </div>
+    <div class="mode-seg" role="group" aria-label="練習人數與情境模式" id="modeSeg">
+      <button type="button" data-mode="4p" aria-pressed="true">課堂 4 人組</button>
+      <button type="button" data-mode="2p" aria-pressed="false">2 人加練</button>
+      <button type="button" data-mode="1p_wall" aria-pressed="false">1 人對牆預習</button>
+      <button type="button" data-mode="open_play" aria-pressed="false">Open Play 遷移</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap" id="mainPanel" role="tabpanel" aria-labelledby="vtab-prep">
+  <!-- 1. 課前 10 分鐘重點預習卡 -->
+  <section class="card" aria-labelledby="prepHeading">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px;">
+      <div>
+        <h2 id="prepHeading">課前 10 分鐘重點預習卡</h2>
+        <p class="card-sub">時間趕唔緊要，上堂前先睇晒下面 3 組精華片段（WHY / HOW / TRANSFER）同做好 3 項實務準備。</p>
+      </div>
+      <span class="badge blue" id="prepBadge">預習進度 0 / 6</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="prepProgText">已完成 0 / 6 項課前準備</span>
+        <span id="prepProgPct">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="prepProgFill"></div></div>
+    </div>
+    <div class="prep-grid" id="prepHighlights"></div>
+    <div class="prep-checks" id="prepChecks"></div>
+    <div class="grip-note">
+      <strong>左手／握拍友善提示：</strong>示範影片主要以右手及 Continental（大陸式）握拍示範；左手學員請左右鏡像對照（尤其「右大外角擠對手左腳前 6 吋」）。單手及雙手反手均適用本課堂嘅「鎖腕平擋、唔向上兜」原則。
+    </div>
+  </section>
+
+  <!-- 2. 一圖看懂球場分區與唯三落點 -->
+  <section class="card" aria-labelledby="courtHeading">
+    <h2 id="courtHeading">一圖看懂球場分區與唯三落點</h2>
+    <p class="card-sub">記住呢張地圖，上堂做斜線 Drop 同中場兩步法 Reset 就唔會唔知瞄邊度、企邊度。</p>
+    <div class="court-wrap">
+      <svg class="court-svg" viewBox="0 0 360 440" role="img" aria-labelledby="courtSvgTitle courtSvgDesc">
+        <title id="courtSvgTitle">匹克球場分區與 Reset / Drop 唯三落點示意圖</title>
+        <desc id="courtSvgDesc">上半部為對手半場與廚房區，標示落點一中路鎖角正負兩呎、落點二斜線外腳、落點三右手球員左腳前六吋；中央為球網；下半部為我方半場，由網後依序為我方廚房區、T2 高拍區、紅色斜線中間兩步死亡區禁停、T1 低拍區 Short Hop 及底線第 3 拍區。</desc>
+        <defs>
+          <pattern id="deathHatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="10" height="10" fill="rgba(185,28,28,0.12)" />
+            <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(185,28,28,0.38)" stroke-width="3" />
+          </pattern>
+        </defs>
+        <!-- Outer court background -->
+        <rect x="30" y="20" width="300" height="400" rx="6" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.5" />
+        <!-- Opponent side: Baseline to NVZ -->
+        <rect x="30" y="20" width="300" height="118" fill="#e0f2fe" />
+        <!-- Opponent NVZ (Kitchen) -->
+        <rect x="30" y="138" width="300" height="82" fill="#dcfce7" stroke="#15803d" stroke-width="1.8" />
+        <!-- Center line opponent -->
+        <line x1="180" y1="20" x2="180" y2="138" stroke="#1e3a8a" stroke-width="1.8" />
+        <!-- Opponent zone label -->
+        <text x="180" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">對手半場（進攻方／截擊方）</text>
+        <text x="180" y="155" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">對手 NVZ 廚房區（7 呎）</text>
+
+        <!-- Target 1: Middle ±2 ft -->
+        <rect x="148" y="168" width="64" height="42" rx="8" fill="#1d4ed8" stroke="#fff" stroke-width="2" />
+        <text x="180" y="187" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">① 中路鎖角</text>
+        <text x="180" y="202" text-anchor="middle" font-size="10" font-weight="700" fill="#dbeafe">(±2 呎)</text>
+
+        <!-- Target 2: Cross-court outside foot -->
+        <rect x="38" y="168" width="90" height="42" rx="8" fill="#0369a1" stroke="#fff" stroke-width="2" />
+        <text x="83" y="187" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">② 斜線外腳</text>
+        <text x="83" y="202" text-anchor="middle" font-size="9.5" font-weight="700" fill="#e0f2fe">(左打左防角)</text>
+
+        <!-- Target 3: Left foot front 6 inches (for right-handed opponent) -->
+        <rect x="228" y="168" width="94" height="42" rx="8" fill="#0f766e" stroke="#fff" stroke-width="2" />
+        <text x="275" y="186" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">③ 左腳前 6 吋</text>
+        <text x="275" y="202" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ccfbf1">(擠右手對角)</text>
+
+        <!-- Net -->
+        <line x1="20" y1="220" x2="340" y2="220" stroke="#0f172a" stroke-width="5" stroke-dasharray="10 4" />
+        <rect x="148" y="210" width="64" height="20" rx="10" fill="#0f172a" />
+        <text x="180" y="224" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">球網 NET</text>
+
+        <!-- Our NVZ (Kitchen) -->
+        <rect x="30" y="220" width="300" height="58" fill="#dcfce7" stroke="#15803d" stroke-width="1.8" />
+        <text x="180" y="253" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">我方廚房區 NVZ（企穩目標區）</text>
+
+        <!-- T2 High-paddle zone -->
+        <rect x="30" y="278" width="300" height="36" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+        <text x="180" y="300" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">T2 高拍區（擋速球／進網前最後一格）</text>
+
+        <!-- Red-hatched Death Zone -->
+        <rect x="30" y="314" width="300" height="32" fill="url(#deathHatch)" stroke="#b91c1c" stroke-width="2" />
+        <rect x="86" y="319" width="188" height="22" rx="6" fill="#991b1b" />
+        <text x="180" y="334" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">中間 2 步死亡區（禁停腳！）</text>
+
+        <!-- T1 Low-paddle Short Hop zone -->
+        <rect x="30" y="346" width="300" height="38" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5" />
+        <text x="180" y="369" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">T1 低拍區（只做 Short Hop／雙手 Shovel）</text>
+
+        <!-- Baseline 3rd Shot zone -->
+        <rect x="30" y="384" width="300" height="36" fill="#e2e8f0" stroke="#334155" stroke-width="1.8" />
+        <text x="180" y="406" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">底線第 3 拍區（先向前、再向上 Drop / Drive）</text>
+      </svg>
+      <ul class="legend-list">
+        <li><span class="dot" style="background:#1d4ed8;"></span><div><strong>落點 ① 中路鎖角（±2 呎）</strong>：封鎖對手大角度反擊，無固定拍檔最穩陣嘅第 3 拍目標。</div></li>
+        <li><span class="dot" style="background:#0369a1;"></span><div><strong>落點 ② 斜線外腳</strong>：左邊對左邊斜線壓對手反手外腳，逼對手低點向上撈。</div></li>
+        <li><span class="dot" style="background:#0f766e;"></span><div><strong>落點 ③ 左腳前 6 吋</strong>：右邊對大外角專打右手球員左腳前 6 吋（左手對手則鏡像對照）。</div></li>
+        <li><span class="dot" style="background:#fef3c7;border:1.5px solid #d97706;"></span><div><strong>T2 高拍區</strong>：較近廚房線，拍頭保持高處防對手加速速球。</div></li>
+        <li><span class="dot" style="background:#b91c1c;"></span><div><strong>死亡區（禁停）</strong>：企喺 T1 同 T2 中間 2 步最易被射腳，必須急步通過。</div></li>
+        <li><span class="dot" style="background:#dbeafe;border:1.5px solid #1d4ed8;"></span><div><strong>T1 低拍區</strong>：球低只做 Short Hop；捱打第 1 板先用雙手 Shovel 頂回胸口。</div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. 課前術語小字典 -->
+  <details class="card fold-card" id="glossaryDetails">
+    <summary>
+      <span>課前術語小字典（8 個常見關鍵詞，唔明可點開睇）</span>
+      <span class="badge">點擊展開</span>
+    </summary>
+    <div class="glossary-grid" id="glossaryGrid"></div>
+  </details>
+
+  <!-- 4. 完整 2 小時課堂流程 -->
+  <section class="hero" aria-labelledby="timelineHeading">
+    <div class="hero-top">
+      <div>
+        <h2 id="timelineHeading">完整 2 小時課堂流程（9 節實戰課表）</h2>
+        <div class="sub">110 分鐘實打＋10 分鐘換位執波緩衝＝總課時 120 分鐘</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <span class="badge blue">目標進網率 70%→80%</span>
+        <span class="badge amber" id="activeModeBadge">課堂 4 人組</span>
+      </div>
+    </div>
+    <div class="session-bar court-only">
+      <span>目前自練堂次日期：<strong id="sessionDateLbl"></strong>（同上堂分開計算，免數據疊加）</span>
+      <button type="button" class="btn sm warn" id="newSessionTopBtn">開始新一堂（歸檔本堂）</button>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-meta"><span id="progText"></span><span id="progMins"></span></div>
+      <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+    </div>
+    <div class="hard-metrics">
+      <strong>本堂 2 項置頂硬指標（唔好貪多，集中練呢兩樣）</strong>
+      <ul id="hardMetricsList"></ul>
+    </div>
+    <div class="flex-note">提示：實際組數與各節時長會按現場學員人數、場地及學習進度彈性微調。上方可隨時切換「課前預習（精簡閱讀）」或「課堂／自練計時（完整工具）」。</div>
+  </section>
+
+  <section id="blocksWrap" aria-label="9 節課堂流程清單"></section>
+
+  <!-- 5A. 課前自我診斷卡 -->
+  <section class="card" aria-labelledby="diagHeading">
+    <h2 id="diagHeading">課前自我診斷卡（WHY / HOW / TRANSFER，帶問題落場）</h2>
+    <p class="card-sub">花 1 分鐘記低自己目前卡點，上堂時你會更快抓到重點；按複製即可貼畀教練或自己備忘。</p>
+    <div class="grid-2">
+      <div class="field">
+        <label for="diagMiss">WHY｜你目前最常點樣失誤？</label>
+        <select id="diagMiss">
+          <option value="">（選擇）</option>
+          <option value="高（浮高送扣殺）">高（浮高送扣殺）</option>
+          <option value="長（打長出界）">長（打長出界）</option>
+          <option value="網（掛網）">網（掛網）</option>
+          <option value="停死亡區（中場被射腳）">停死亡區（中場被射腳）</option>
+          <option value="第 1 板急住完美卸力反而失誤">第 1 板急住完美卸力反而失誤</option>
+          <option value="唔知斜線 Drop 應該瞄邊度">唔知斜線 Drop 應該瞄邊度</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="diagGoal">HOW｜今堂最想帶走嘅 1 項動作</label>
+        <input type="text" id="diagGoal" placeholder="例如：中場第 1 板先用雙手 Shovel 平推胸口" />
+      </div>
+    </div>
+    <div class="field" style="margin-top:9px;">
+      <label for="diagQuestion">TRANSFER｜帶落場問教練嘅 1 條問題</label>
+      <textarea id="diagQuestion" placeholder="例如：面對對方好用力壓過嚟嘅第 4 拍，點樣判斷幾時退 T1、幾時頂住 T2？"></textarea>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+      <button type="button" class="btn success" id="diagSaveBtn">儲存課前診斷</button>
+      <button type="button" class="btn primary" id="diagCopyBtn">一鍵複製課前備課卡（可貼給教練／自存）</button>
+    </div>
+  </section>
+
+  <!-- 5B. 可收合：課後 30 秒復盤 -->
+  <details class="card fold-card" id="reviewDetails">
+    <summary>
+      <span>課後 30 秒 3 行復盤（落堂或自練後填寫）</span>
+      <span class="badge green" id="logCountBadge">0 條</span>
+    </summary>
+    <p class="card-sub" style="margin-top:6px;">全部紀錄只儲存喺你自己部裝置，唔會上傳任何伺服器。</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+      <button type="button" class="btn primary sm" id="copySummaryBtn">一鍵複製今日達標總結</button>
+      <button type="button" class="btn warn sm court-only" id="newSessionBottomBtn">開始新一堂（歸檔本堂）</button>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="logFocus">1. 今日唯一焦點</label>
+        <input type="text" id="logFocus" placeholder="例如：中場第 1 板雙手 Shovel 平推胸口" />
+      </div>
+      <div class="field">
+        <label for="logMiss">2. 最常犯失誤方向</label>
+        <select id="logMiss">
+          <option value="">（選擇）</option>
+          <option value="高（浮高送扣殺）">高（浮高送扣殺）</option>
+          <option value="長（打長出界）">長（打長出界）</option>
+          <option value="網（掛網）">網（掛網）</option>
+          <option value="停死亡區">停死亡區</option>
+          <option value="太急衝進網">太急衝進網</option>
+        </select>
+      </div>
+    </div>
+    <div class="field" style="margin-top:8px;">
+      <label for="logCue">3. 下次自練唯一修正口令</label>
+      <textarea id="logCue" placeholder="例如：第 3 拍再早半拍身前推出，唔好後拉"></textarea>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+      <button type="button" class="btn success sm" id="logSaveBtn">儲存復盤</button>
+      <button type="button" class="btn sm" id="logCopyLastBtn">複製最近 1 條復盤</button>
+    </div>
+    <div id="logList" style="margin-top:10px;"></div>
+  </details>
+
+  <!-- 5C. 可收合：過往自練紀錄 -->
+  <details class="card fold-card" id="historyDetails">
+    <summary>
+      <span>過往自練紀錄（最多保留 50 堂）</span>
+      <span class="badge blue" id="historyCount">0 堂</span>
+    </summary>
+    <p class="card-sub" style="margin-top:6px;">切換到「課堂／自練計時」後，每次按「開始新一堂（歸檔本堂）」會將當堂進度與達標率保存於下方。</p>
+    <div id="historyList" style="margin-top:8px;"></div>
+  </details>
+</main>
+
+<footer class="site-footer">
+  <strong>資料與私隱聲明：</strong>技術示範影片版權歸 <code>@richard_pickleball</code>（Richard Livornese Jr.）所有，本頁僅整理對應教學時間碼供課程預習與自練參考；組數、分鐘與計分規則屬課堂實戰編排建議。本頁所有預習勾選、課前診斷、復盤與自練紀錄<strong>僅儲存於你各自瀏覽器</strong>（<code>localStorage</code>），不會上傳至任何伺服器。
+</footer>
+
+<div class="float-timer" id="floatTimer" role="status" aria-live="polite">
+  <span id="floatLabel">計時中</span>
+  <span id="floatClock" style="font-family:ui-monospace,monospace;">00:00</span>
+  <span class="badge cyan" id="floatWake" style="display:none;padding:1px 7px;font-size:0.75em;">常亮</span>
+  <button type="button" class="btn sm" id="floatPause">暫停</button>
+</div>
+
+<aside class="drawer" id="videoDrawer" aria-label="YouTube 示範播放器" aria-hidden="true">
+  <div class="drawer-inner">
+    <div class="drawer-bar">
+      <strong id="drHead" style="font-size:0.92em;">YouTube 示範（點擊後才連線）</strong>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <span class="badge blue" id="drTime" style="font-family:ui-monospace,monospace;">00:00</span>
+        <button type="button" class="btn sm" id="drClose">收合關閉</button>
+      </div>
+    </div>
+    <div class="drawer-grid">
+      <div class="video-wrap">
+        <div id="yt-slot"></div>
+        <div class="player-err" id="playerErr" role="alert">
+          <strong id="errTitle">無法內嵌播放</strong>
+          <span id="errDesc"></span>
+          <a id="errExt" class="btn danger sm" href="#" target="_blank" rel="noopener">喺 YouTube 開啟</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-weight:700;font-size:0.96em;" id="drTitle">—</div>
+        <div style="color:var(--muted);font-size:0.84em;margin-top:4px;" id="drDetail">—</div>
+        <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;">
+          <a id="drExt" class="btn danger sm" href="#" target="_blank" rel="noopener">喺 YouTube 開啟</a>
+          <button type="button" class="btn sm" id="drReplay">重播本段</button>
+          <label class="toggle-label"><input type="checkbox" id="optAutoPause" checked /> 播完自動停</label>
+          <label class="toggle-label"><input type="checkbox" id="optLoop" /> 單段循環</label>
+        </div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span id="toastMsg"></span>
+  <button type="button" class="btn sm" id="toastAct" style="display:none;"></button>
+</div>
+
+<script id="prepData" type="application/json">{"meta":{"title":"匹克球課前預習與課堂手冊｜Reset & Drop 專項突破","subtitle":"110 分鐘實打＋10 分鐘換位緩衝＝訂場 120 分鐘｜對齊 WHY / HOW / TRANSFER 學習框架","activeMins":110,"bufferMins":10,"hardMetrics":["Drop 指標：身前先向前再向上，失誤寧長勿高（第 2–3 節有效率目標 ≥ 75%）","Reset 指標：唔停中間死亡區，中場第 1 板雙手 Shovel 平推胸口（第 4 節無浮高目標 ≥ 80%）"]},"prepHighlights":[{"id":"prep_why","pillar":"WHY｜為何唔強求一板完美 Reset？","desc":"受攻中場第 1 板強行卸力係浮高主因；改為兩步法＋唔停死亡區，實戰入網穩定度大幅提升。","clips":[{"v":11,"m":"v11_deep","note":"寧深勿高兩步法"},{"v":14,"m":"v14_death","note":"中間死亡區禁停"}]},{"id":"prep_how","pillar":"HOW｜第 3 拍點樣身前推出唔浮高？","desc":"拍面於身前先向前再向上，失誤寧長勿高；斜線 Drop 只瞄 3 個高勝率落點。","clips":[{"v":12,"m":"v12_path","note":"身前先向前再向上"},{"v":39,"m":"v39_mid","note":"Drop 落點 1：中路鎖角"}]},{"id":"prep_transfer","pillar":"TRANSFER｜捱打同關鍵分嘅保命安全網","desc":"被猛攻先用雙手 Shovel 平推回胸口攞慢波；關鍵分 9-9 寧穩打亦唔落地亂起板。","clips":[{"v":11,"m":"v11_shovel","note":"2H Shovel 平推擋攻"},{"v":30,"m":"v30_99","note":"9-9 關鍵分托底"}]}],"prepChecks":[{"id":"pc_metrics","label":"睇明本堂 2 項硬指標（Drop 寧長勿高、中場第 1 板唔浮高）"},{"id":"pc_gear","label":"自備水、毛巾、球拍（膝蓋有需要建議帶護膝）"},{"id":"pc_q","label":"喺下方「課前自我診斷卡」寫低 1 條想問教練嘅問題"}],"glossary":[{"term":"NVZ／廚房區（Non-Volley Zone）","def":"球網兩側各 7 呎禁區，不可企在區內或踩線直接凌空擊球（Volley），必須等球彈地後才可入內擊球。"},{"term":"T1／T2 與死亡區","def":"由底線進網嘅過渡區分兩段：後段 T1 球低只用 Short Hop；前段 T2 較近網可高拍擋速球；中間約 2 步闊稱為「死亡區」，停腳最易被射腳。"},{"term":"第 3 拍 Drop vs Drive","def":"發球方接完對手回球後打嘅第 3 拍。Drop 係柔和弧線落入廚房區搶上網時間；Drive 係平快抽擊，只針對極好失位球或浮中路死球。"},{"term":"2H Shovel Push（雙手鏟推）","def":"中場受攻時第 1 板唔急住卸力做完美短球，而係鎖穩拍面用雙手輕推回對方胸口高度，等對手打出較慢球再做第 2 板 Reset。"},{"term":"Short Hop（半彈跳急接）","def":"球剛彈地瞬間貼地輕觸借勢減速，動作口訣「越前越折、越後越拗，出拍零腕肘」，避免球彈太高送扣殺。"},{"term":"Mush Drive（柔和過渡抽擊）","def":"當第 3 拍 Drop 手感暫時唔穩時，改用 50–70% 力量平穩打向對手胸口或身體附近，逼出較容易處理嘅第 5 拍。"},{"term":"半場 4–7／全場 7–11","def":"帶壓力嘅計分訓練賽制：半場從 4–4 打至 7 分，全場從 7–7 打至 11 分，減少開頭無壓力回合，集中練關鍵球決策。"},{"term":"9-9 托底安全網","def":"關鍵分或手感緊張時嘅保命原則：唔強求高難度落地起板進攻，優先將球低而穩送入廚房或深處，等對手犯錯。"}],"videos":[{"idx":3,"id":"CwEQQPfYzIw","title":"Ask a Pro! I Answer Your Pickleball Questions — Part Two 💥🔥","date":"2026-12-07","durSec":734,"speaker":"Richard","moments":[{"mid":"v03_outball","t":86,"label":"高快球放界紀律（中場 >3–4 吋）","detail":"拍子留低不動，寧被騙一次也不亂舉拍","end":155},{"mid":"v03_slow","t":651,"label":"只有球高又「慢」才舉拍","detail":"再度強化：高又快一律不動放界外","end":734}]},{"idx":4,"id":"d0E4i3Xqc1g","title":"Ask a Pro! I Answer Your Pickleball Questions 💥🔥","date":"2026-12-06","durSec":795,"speaker":"Richard","moments":[{"mid":"v04_7525","t":236,"label":"75 / 25 動態練打配置原則","detail":"有單一弱項或對手較弱 → 75% Drill","end":300},{"mid":"v04_3rd","t":300,"label":"第 3 拍光譜：只 drive 兩個極端","detail":"其餘全 drop（踏入推送／短低 slice／離線 hybrid）","end":395},{"mid":"v04_knee","t":369,"end":409,"label":"護膝關鍵：強化股四頭肌、膕繩肌與髖部","detail":"場外肌力與課前動態啟動能減低急停跳動對膝肌腱的負荷"},{"mid":"v04_trans","t":744,"label":"最重要建議：進網率 70%→80%","detail":"每局多出 2–4 個發球權，每日專練 1 小時","end":795}]},{"idx":5,"id":"MgrWmBkq_BA","title":"Advanced Dinking! Stop Lifting Your Slice 💥🔥","date":"2026-11-26","durSec":710,"speaker":"Richard","moments":[{"mid":"v05_loosen","t":226,"label":"關鍵修正：鬆腕放平拍面","detail":"只鬆角度不 chop，保留兩段隨揮選項","end":321}]},{"idx":11,"id":"9SmrLJR-ZMw","title":"Become a WALL! Stop Popping Up Your Pickleball Blocks","date":"2026-10-13","durSec":721,"speaker":"Richard","moments":[{"mid":"v11_deep","t":122,"label":"核心心態：寧深勿高（兩步法）","detail":"先 push 回胸口攞慢波，第 2 板再 reset","end":165},{"mid":"v11_shovel","t":307,"label":"最佳解：雙手 Shovel Push（Jack Munro）","detail":"左手微調拍面（高平低開），免大力靠肩","end":402}]},{"idx":12,"id":"MSVMocSilDY","title":"Stop Being Late! The Key to Playing Better Pickleball!","date":"2026-10-06","durSec":547,"speaker":"Richard","moments":[{"mid":"v12_path","t":85,"label":"揮拍軌跡：先向前、再向上","detail":"套用至 Push / Roll / Slice 三種 Drop","end":177},{"mid":"v12_long","t":468,"label":"總結：寧長勿高","detail":"打深只畀對方腰高接，再輕鬆 Reset","end":547}]},{"idx":14,"id":"-1ulovsxwN4","title":"3 Keys to Master the Transition Zone in Pickleball","date":"2026-08-24","durSec":844,"speaker":"Richard","moments":[{"mid":"v14_t1","t":317,"label":"T1（底線內 1–2 步）：低拍只接 short hop","detail":"肚臍／膝高以上多出界直接放掉","end":356},{"mid":"v14_4opt","t":356,"label":"T1 擊球後 4 選 1 進退決策","detail":"極佳直衝／尚可進 T2／弱留 T1／大高退 1 步","end":451},{"mid":"v14_death","t":513,"label":"中間 2 步＝Zone of Death 禁停","detail":"同時失守腳邊與胸口","end":588},{"mid":"v14_t2","t":528,"label":"T2（線後 1–2 步）：高位防速球／反擊","detail":"2H 如反彈網較線性，1H 較軟","end":623}]},{"idx":18,"id":"YULOXu1FLbo","title":"Master the Two Handed Backhand Roll","date":"2026-07-20","durSec":802,"speaker":"Richard","moments":[{"mid":"v18_angle","t":528,"label":"標準高刷 Drop (45°–60°) vs Linear Drop","detail":"Linear 絕不減速，壓廚房線或略後","end":623}]},{"idx":22,"id":"Se7osLZVZQY","title":"Live Drilling Changed My Game","date":"2026-06-20","durSec":666,"speaker":"Richard","moments":[{"mid":"v22_waist","t":418,"label":"Live Reset：故意打爛球讀對手拍面","detail":"較高球留後方，腰高以上皆出界","end":459},{"mid":"v22_30m","t":459,"label":"每日 30 分鐘 Live Third Shot 模擬回發球","detail":"打完必跟進網前打完該分","end":554}]},{"idx":26,"id":"aR_EMjjSo4E","title":"The OFF BALL Secret to Winning Firefights in Pickleball","date":"2026-05-14","durSec":547,"speaker":"Richard","moments":[{"mid":"v26_behind","t":455,"label":"核心口訣：寧失身後直線，絕不失中路","detail":"一直被打中變向球即代表企錯位","end":547}]},{"idx":28,"id":"dHP5x4ti6Xo","title":"Stop Ball Watching You’re Costing Your Team Points","date":"2026-05-04","durSec":601,"speaker":"Richard","moments":[{"mid":"v28_truck","t":475,"label":"口訣：他在內我在外、他在外我在內","detail":"杜絕重疊覆蓋及讓出中路卡車通道","end":570}]},{"idx":30,"id":"Mi7i1NS2vqQ","title":"Raise Your Floor FAST (Stop Playing Inconsistent Pickleball)","date":"2026-04-23","durSec":747,"speaker":"Richard","moments":[{"mid":"v30_45","t":201,"label":"無手腕 45° Push Drop 走上網","detail":"不往上撈亦不平推","end":287},{"mid":"v30_99","t":400,"label":"關鍵分禁令：9-9 絕不落地起板","detail":"改 push/slice 調動腳步等對手自爆","end":495}]},{"idx":31,"id":"8qz235sZn5w","title":"Master the Short Hop in Pickleball (Complete Breakdown)","date":"2026-04-09","durSec":781,"speaker":"Richard","moments":[{"mid":"v31_semi","t":457,"label":"正手需 semi-closed＋閉拍禁 inside-out","detail":"防旋轉滑出拍面","end":552},{"mid":"v31_rule","t":738,"label":"口訣：越前越折、越後越拗（出拍零腕肘）","detail":"反手可 open，拍放到幾乎貼地","end":781}]},{"idx":39,"id":"P5T8NvADPCs","title":"The Only 3 Drop Locations You Need in Pickleball","date":"2026-01-31","durSec":676,"speaker":"Richard","moments":[{"mid":"v39_mid","t":73,"label":"落點 1：中路 ±2 呎（網最低、鎖角度）","detail":"原片 00:27 口誤說 kitchen line，實指中線","end":168},{"mid":"v39_out","t":181,"label":"落點 2：斜線外側腳反手（空間大易 roll）","detail":"打完注意回守短角","end":276},{"mid":"v39_6in","t":473,"label":"落點 3：右大外角→對方左腳前 6 吋","detail":"僅限 wide right 發起；遇 lefty 換鏡像","end":568}]}],"blocks":[{"id":"rd_0","mins":3,"tag":"動態熱身","title":"動態身體熱身與護膝啟動","cue":"先喚醒股四頭肌、膕繩肌、髖部同踝關節，再做空揮。","why":"減低急停啟動對膝肌腱嘅負荷，防止身體未暖就急住低重心救球。","observe":"雙腿微熱、髖膝靈活無緊繃，再落場打球。","modes":{"4p":"4 人於邊線同步做：高抬腿原地慢步 30 秒、弓箭步轉體左右各 6 下、側滑步來回 2 趟、膝蓋微屈空揮正反手各 10 下。","2p":"兩人並排於底線同步做：髖關節繞環、弓箭步左右各 6 下、側滑步 2 趟、空揮正反手各 10 下。","1p_wall":"牆邊輕扶做腿後肌擺動各 10 下、靠牆淺蹲 20 秒 × 2、踝關節繞環與低重心空揮正反手各 10 下。","open_play":"排隊等場時喺場外空位做弓箭步左右各 5 下、側步啟動與前臂手腕轉動 3 分鐘。"},"gate":{"type":"check","label":"完成 3 分鐘動態熱身，雙腿微熱且膝蓋無緊繃"},"clips":[{"v":4,"m":"v04_knee","note":"護膝關鍵：強化大腿與髖部"}]},{"id":"rd_1","mins":5,"tag":"手感熱身","title":"直線 Dink ＋ 加速／Reset 熱身","cue":"高快球過網 >3–4 吋不動放界；被加速拍平唔兜上。","why":"一落場先建立「唔亂舉拍打高快球」嘅紀律，避免成堂手緊亂揮。","observe":"能分辨又高又快嘅界外球忍手放掉，被加速時拍面平擋唔向上兜。","modes":{"4p":"兩條直線同時開波：2 分鐘柔和直線 dink → 3 分鐘網前隨機加速，對方只練放界外高快球＋雙手平擋胸口（2.5 分鐘互換）。","2p":"單線直打：2 分鐘直線 dink → 3 分鐘一人隨機起板、一人練放高快球＋平擋，2.5 分鐘互換。","1p_wall":"對牆 2.5 米輕 dink 2 分鐘 → 略加力反彈練低拍平擋胸口高度 3 分鐘（零向上兜）。","open_play":"開波熱身 3–5 分鐘內專注柔和 dink，遇對手加速練習忍手放高快球。"},"gate":{"type":"ratio","label":"辨識並放掉高快球或平擋不浮高","targetNum":8,"targetDen":10},"clips":[{"v":3,"m":"v03_outball","note":"高快球 >3–4 吋放界"},{"v":3,"m":"v03_slow","note":"高又慢先舉拍"}]},{"id":"rd_2","mins":14,"tag":"Drop 基礎","title":"直線 Drive / Drop（模擬回發球＋跟進）","cue":"身前略關拍「先向前、再向上」；只 Drive 極好失位／浮中路死球，其餘全 Drop。","why":"靜態接輕鬆餵球唔似比賽；配合第 3 拍兩極端決策先可以喺實戰用得出。","observe":"出手後跟前一步做好下一拍準備，失誤只落長或網前，盡量唔浮高。","modes":{"4p":"分兩條直線各 1 對 1：前 6 分鐘定點練身前線性 Drop（手感暫崩改 Mush Drive 瞄胸口 → 45° Push Drop）；後 8 分鐘由網前拋球模擬回發球，底線依球質 Drive 或 Drop 並跟前一步（7 分鐘互換）。","2p":"前 6 分鐘定點直線 Drop；後 8 分鐘模擬回發球活球第 3 拍＋跟進，7 分鐘互換。","1p_wall":"底線放標記於中線 ±2 呎，自拋落地打線性 Drop 3×15 球＋對牆 45° Push Drop 手感 3×15 球。","open_play":"實戰發球局第 3 拍嚴守兩極端決策，留意有效進廚房或逼對手腰高接之比例。"},"gate":{"type":"ratio","label":"20 球內安全進廚房或對方僅腰高接 ≥ 15 球（75%）","targetNum":15,"targetDen":20},"clips":[{"v":12,"m":"v12_path","note":"身前先向前再向上"},{"v":12,"m":"v12_long","note":"失誤寧長勿高"},{"v":4,"m":"v04_3rd","note":"第 3 拍只 Drive 兩極端"},{"v":30,"m":"v30_45","note":"45° Push Drop"},{"v":22,"m":"v22_30m","note":"模擬回發球跟進"}]},{"id":"rd_3","mins":18,"tag":"Drop 主菜","title":"斜線 Cross Drop 專項：唯三高勝率落點","cue":"「畀咩角度、受咩角度」——中路鎖角／左打左外腳／右大外角擠對方左腳前 6 吋。","why":"唔好只顧泛泛練弧線；揀啱 3 個落點直接減少送對手大角度進攻嘅機會。","observe":"對照上方球場分區圖，每次斜線 Drop 清楚講得出自己瞄緊 ①、② 定 ③。","modes":{"4p":"左右斜線輪流各 9 分鐘（每 4.5 分鐘互換攻守）：左打左瞄中路 ±2 呎及對方反手外腳（可加 2H Roll）；右打右大外角專打對方右手球員左腳前 6 吋。最後 4 分鐘網前可空中進攻檢驗球質。","2p":"左斜線 9 分鐘（4.5 分鐘互換）＋右斜線 9 分鐘（4.5 分鐘互換），每輪最後 2 分鐘允許網前起板搶攻。","1p_wall":"對角放錐桶／球筒標記「中線 ±2 呎」與「右方左腳前 6 吋」，左右各打 3×15 球自拋斜線 Drop。","open_play":"實戰每遇斜線第 3 拍只瞄以上 3 個落點，默數失誤是否只屬深而低（唔浮高）。"},"gate":{"type":"ratio","label":"20 球內無浮高送扣殺（失誤只許深而低）≥ 17 球（85%）","targetNum":17,"targetDen":20},"clips":[{"v":39,"m":"v39_mid","note":"落點 1：中路鎖角"},{"v":39,"m":"v39_out","note":"落點 2：斜線外腳"},{"v":39,"m":"v39_6in","note":"落點 3：左腳前 6 吋"},{"v":18,"m":"v18_angle","note":"2H 高刷 vs 線性 Drop"}]},{"id":"rd_4","mins":19,"tag":"Reset 主菜","title":"直線中場 Reset：T1/T2 ＋ 雙手 Shovel 兩步法","cue":"T1 拍低只 Short Hop、中間 2 步死亡區禁停、T2 拍高；受攻第 1 板雙手推胸口、第 2 板先 Reset。","why":"第 1 板強求完美短球係浮高主因；改用兩步法緩衝，實戰進網成功率顯著上升。","observe":"被網前猛攻時，第 1 板有意識平推胸口攞慢波，腳步唔停喺死亡區。","modes":{"4p":"兩條直線各 1 對 1，每邊 9.5 分鐘拆三段：① 3 分鐘 T1 低拍 Short Hop（膝高以上放掉）→ ② 3.5 分鐘 2H Shovel Push（刻意餵高球畀網前攻，強制第 1 板平推胸口、第 2 板 Reset）→ ③ 3 分鐘 Live Reset（進出 T1→T2＋Yellow/Green volley）。","2p":"同 4 人拆段做法（每 9.5 分鐘互換攻守角色），網前主動變化球速與高度。","1p_wall":"對牆 2.5–3 米練 2H Shovel 平推胸口標記 3×20 下（非慣用手輔助調拍面）＋退 1 步練 T1 落地瞬間低拍 Short Hop 3×15 下。","open_play":"實戰被逼停中場時，只計第 1 板捱打能否平推回胸口而唔係兜高送扣殺。"},"gate":{"type":"ratio","label":"20 次中場受攻第 1 板無浮高送扣殺 ≥ 16 次（80%）","targetNum":16,"targetDen":20},"clips":[{"v":14,"m":"v14_t1","note":"T1 低拍 Short Hop"},{"v":14,"m":"v14_death","note":"中間死亡區禁停"},{"v":14,"m":"v14_t2","note":"T2 高拍防速球"},{"v":11,"m":"v11_deep","note":"寧深勿高兩步法"},{"v":11,"m":"v11_shovel","note":"2H Shovel 平推擋攻"},{"v":22,"m":"v22_waist","note":"Live Reset 讀對手準備"}]},{"id":"rd_5","mins":14,"tag":"壓力計分","title":"半場 4–7 計分（集中 Drive/Drop 與 Reset）","cue":"唔喺 T1/T2 之間急衝；受攻先頂胸口攞慢波再上。","why":"加入計分壓力，迫自己喺緊張回合依然執行兩步法，而唔係打返舊習慣。","observe":"記錄發球方企穩廚房線成功率，寧慢一拍企穩再前進。","modes":{"4p":"半場 2v2 或兩邊各 1v1 打 4–7（先取 7 分換邊）：底線進網方成功用 Drop 或兩步法 Reset 企穩廚房線後贏分計 2 分；停死亡區或第 1 板兜高送扣即輪換。","2p":"單線半場 1v1 打 4–7，同樣套用「企穩進網贏分計 2 分」規則，每局交換進攻／守線角色。","1p_wall":"單人流暢節奏挑戰：自拋「第 3 拍 Drop → 踏進 T2 想像擋 1 球 → 上網貼線空停」，每連續流暢無失衡算 1 組（目標 10 組）。","open_play":"實戰局內統計自己發球方 12 個回合中，有幾多回合成功企穩廚房線。"},"gate":{"type":"ratio","label":"進網成功率達 75% 以上（每 12 分成功進網 ≥ 9 次）","targetNum":9,"targetDen":12,"wallLabel":"完成連續「Drop→想像擋 1 球→上網」流暢節奏 ≥ 8 / 10 組","wallTargetNum":8,"wallTargetDen":10},"clips":[{"v":4,"m":"v04_trans","note":"進網率 70%→80% 關鍵"},{"v":14,"m":"v14_4opt","note":"T1 後 4 選 1 進退"}]},{"id":"rd_6","mins":10,"tag":"過渡區強化","title":"過渡區 Short Hop 專項（附：左邊反手 Cross Dink 替代練習）","cue":"越前越折、越後越拗，出拍零腕肘；正手閉拍避免 inside-out 亂飄。","why":"強化過渡區接中至快球嘅柔和手感；若腿部稍累或現場人多，可轉左邊反手 Cross Dink 喘氣。","observe":"擊球瞬間手腕穩定無多餘上翻，球借地面減速落回安全位置。","modes":{"4p":"主練（Short Hop）：網前變化球速高度旋轉餵球，過渡區專練 Short Hop 壓內側腳防對手繞網截擊（5 分鐘互換）。替代練習：左邊斜線 Cross Dink（遲到位 cupped lift；退後 push shuffle 鬆腕放平）。","2p":"5 分鐘互換練變速 Short Hop（或轉替代練習左邊反手 Cross Dink 5 分鐘換邊）。","1p_wall":"對牆練近距彈地即接 Short Hop（越前越折、零腕肘）4×20 下。","open_play":"接對手壓腳球刻意借地面減速打 Short Hop 壓內側腳，觀察穩定度。"},"gate":{"type":"ratio","label":"20 球中至快球無因偷郁手腕而彈高 ≥ 16 球（80%）","targetNum":16,"targetDen":20},"clips":[{"v":31,"m":"v31_rule","note":"越前越折、越後越拗"},{"v":31,"m":"v31_semi","note":"正手閉拍禁 inside-out"},{"v":5,"m":"v05_loosen","note":"退後鬆腕放平 Slice"}]},{"id":"rd_7","mins":22,"tag":"全場遷移","title":"全場 7–11 實戰（Drop/Drive ＋ 換拍檔配合）","cue":"落點靠 ①②③ 三區；無球記「他在內我在外」＋拍檔對轟拍頭指對手塞中。","why":"將課堂練熟嘅 Drop 與兩步法 Reset 帶入全場實戰，同時適應無固定拍檔嘅輪換站位。","observe":"每局留意進網前「浮高送扣殺／停死亡區」是否控制喺 2 次或以下。","modes":{"4p":"正常雙打由 7–7 打至 11 分（每局輪換拍檔）：進網優先用中路／外腳／左腳前 6 吋 Drop 或 2H Shovel；9-9 關鍵分退回托底安全網，絕不落地亂起板。","2p":"1v1 單線全場寬半場 7–11（一人負責半邊，專練進網 Drop/Reset 後轉網前控制）。","1p_wall":"無對手時改為 22 分鐘間歇影步＋對牆模擬：做 2 局「7–11 假想賽」，每局計自己模擬浮高／急衝失誤 ≤ 2 次。","open_play":"真實排隊打 2 局 Open Play（每局換拍檔），每局完結即剔選是否做到「進網前浮高／停死亡區 ≤ 2 次」。"},"gate":{"type":"games","label":"逐局達標：該局「進網前因浮高／停死亡區送分 ≤ 2 次」即勾選","items":["第 1 局達標","第 2 局達標"],"targetNum":2},"clips":[{"v":28,"m":"v28_truck","note":"他在內我在外補位"},{"v":26,"m":"v26_behind","note":"對轟塞中寧失直線"},{"v":30,"m":"v30_99","note":"9-9 關鍵分托底"}]},{"id":"rd_8","mins":5,"tag":"伸展復盤","title":"飲水、伸展護膝 ＋ 課後 30 秒復盤","cue":"只圈 1 個最常犯失誤方向，寫低下一堂唯一修正口令。","why":"肌肉放鬆＋簡短記低一個具體口令，比抄滿整頁筆記更易喺下次落場記得。","observe":"拉筋補水完成，寫低 1 句具體修正口令並可歸檔自練紀錄。","modes":{"4p":"拉筋補水（股四頭肌／膕繩肌／髖部），填寫本頁底部「課後 30 秒復盤」。","2p":"同拍檔互講 1 句觀察（對方今日最易浮高係邊一區？），填寫 3 行復盤。","1p_wall":"拉筋補水，儲存 3 行復盤並歸檔本堂。","open_play":"場邊拉筋補水，填好 3 行復盤並按「開始新一堂」保留今日紀錄。"},"gate":{"type":"check","label":"完成腿部伸展與 1 條課後 3 行復盤紀錄"},"clips":[{"v":4,"m":"v04_7525","note":"75/25 練打配置建議"}]}]}</script>
+<script>
+(() => {
+  "use strict";
+  const D = JSON.parse(document.getElementById("prepData").textContent);
+  const V_BY_IDX = new Map();
+  const M_BY_KEY = new Map();
+  D.videos.forEach(v => {
+    V_BY_IDX.set(v.idx, v);
+    v.moments.forEach(m => M_BY_KEY.set(`${v.idx}:${m.mid}`, { v, m }));
+  });
+  const VALID_MODES = ["4p", "2p", "1p_wall", "open_play"];
+  const VALID_VIEWS = ["prep", "court"];
+  const STORE_KEY = "pb_reset_drop_prep_v1";
+  const MODE_LABEL = {
+    "4p": "課堂 4 人組",
+    "2p": "2 人加練",
+    "1p_wall": "1 人對牆預習",
+    "open_play": "Open Play 遷移",
+  };
+
+  function todayStr() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+  function fmtSec(sec) {
+    sec = Math.max(0, Math.floor(Number(sec) || 0));
+    return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+  }
+  function ytUrl(id, t) { return `https://www.youtube.com/watch?v=${encodeURIComponent(id)}&t=${Math.floor(t)}s`; }
+  function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
+  function clampStr(s, max = 300) { return typeof s === "string" ? s.slice(0, max) : ""; }
+  function nonNegInt(n) { const x = Math.floor(Number(n)); return Number.isFinite(x) && x >= 0 ? Math.min(x, 9999) : 0; }
+  function isPlainObj(x) { return Boolean(x) && typeof x === "object" && !Array.isArray(x); }
+  function resolveRef(r) {
+    const f = M_BY_KEY.get(`${r.v}:${r.m}`);
+    return f ? { v: f.v, m: f.m, label: r.note || f.m.label } : null;
+  }
+
+  function defState() {
+    return {
+      schema: 1,
+      sessionDate: todayStr(),
+      theme: "light",
+      largeText: false,
+      soundOn: true,
+      viewMode: "prep",
+      mode: "4p",
+      prepDone: {},    // prep_why, prep_how, prep_transfer, pc_metrics, pc_gear, pc_q -> boolean
+      prepBlocks: {},  // blockId -> boolean (lightweight "我已預習")
+      done: {},        // blockId -> boolean (court mode completed)
+      counts: {},      // blockId -> { ok, miss }
+      games: {},       // blockId -> boolean[]
+      checks: {},      // blockId -> boolean
+      diag: { miss: "", goal: "", question: "" },
+      logs: [],
+      history: [],
+      autoPause: true,
+      loopSeg: false,
+    };
+  }
+
+  function sanitizeImportedState(raw) {
+    if (!isPlainObj(raw)) throw new Error("頂層必須係 JSON 物件");
+    const out = defState();
+    if (raw.theme === "light" || raw.theme === "dark") out.theme = raw.theme;
+    if (typeof raw.largeText === "boolean") out.largeText = raw.largeText;
+    if (typeof raw.soundOn === "boolean") out.soundOn = raw.soundOn;
+    if (typeof raw.autoPause === "boolean") out.autoPause = raw.autoPause;
+    if (typeof raw.loopSeg === "boolean") out.loopSeg = raw.loopSeg;
+    if (typeof raw.viewMode === "string" && VALID_VIEWS.includes(raw.viewMode)) out.viewMode = raw.viewMode;
+    if (typeof raw.mode === "string" && VALID_MODES.includes(raw.mode)) out.mode = raw.mode;
+    if (typeof raw.sessionDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw.sessionDate)) out.sessionDate = raw.sessionDate;
+
+    ["prepDone", "prepBlocks", "done", "checks"].forEach(mapKey => {
+      if (isPlainObj(raw[mapKey])) {
+        Object.entries(raw[mapKey]).forEach(([k, v]) => {
+          if (typeof v === "boolean") out[mapKey][clampStr(k, 40)] = v;
+        });
+      }
+    });
+    if (isPlainObj(raw.counts)) {
+      Object.entries(raw.counts).forEach(([k, v]) => {
+        if (isPlainObj(v)) out.counts[clampStr(k, 40)] = { ok: nonNegInt(v.ok), miss: nonNegInt(v.miss) };
+      });
+    }
+    if (isPlainObj(raw.games)) {
+      Object.entries(raw.games).forEach(([k, v]) => {
+        if (Array.isArray(v)) out.games[clampStr(k, 40)] = v.slice(0, 10).map(Boolean);
+      });
+    }
+    if (isPlainObj(raw.diag)) {
+      out.diag = {
+        miss: clampStr(raw.diag.miss, 80),
+        goal: clampStr(raw.diag.goal, 200),
+        question: clampStr(raw.diag.question, 400),
+      };
+    }
+    if (Array.isArray(raw.logs)) {
+      out.logs = raw.logs.filter(isPlainObj).slice(0, 200).map((it, i) => ({
+        id: clampStr(it.id, 60) || `log_${Date.now()}_${i}`,
+        date: clampStr(it.date, 20) || todayStr(),
+        focus: clampStr(it.focus, 200),
+        miss: clampStr(it.miss, 80),
+        cue: clampStr(it.cue, 400),
+      }));
+    }
+    if (Array.isArray(raw.history)) {
+      out.history = raw.history.filter(isPlainObj).slice(0, 50).map((it, i) => ({
+        id: clampStr(it.id, 60) || `hist_${Date.now()}_${i}`,
+        date: clampStr(it.date, 20) || todayStr(),
+        mode: VALID_MODES.includes(it.mode) ? it.mode : "4p",
+        doneCount: nonNegInt(it.doneCount),
+        totalBlocks: nonNegInt(it.totalBlocks),
+        passedGates: nonNegInt(it.passedGates),
+        totalGates: nonNegInt(it.totalGates),
+        summaryText: clampStr(it.summaryText, 3000),
+      }));
+    }
+    return out;
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      return raw ? sanitizeImportedState(JSON.parse(raw)) : defState();
+    } catch {
+      document.getElementById("storageWarn").classList.add("show");
+      return defState();
+    }
+  }
+  let STATE = loadState();
+  function saveState() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(STATE)); }
+    catch { document.getElementById("storageWarn").classList.add("show"); }
+  }
+  if (location.protocol === "file:") document.getElementById("fileWarn").classList.add("show");
+
+  // Toast
+  let toastTimer = null;
+  function showToast(msg, actLabel = "", onAct = null, ms = 3500) {
+    const t = document.getElementById("toast");
+    document.getElementById("toastMsg").textContent = msg;
+    const b = document.getElementById("toastAct");
+    if (actLabel && onAct) {
+      b.style.display = "inline-flex"; b.textContent = actLabel;
+      b.onclick = () => { onAct(); t.classList.remove("show"); clearTimeout(toastTimer); };
+    } else { b.style.display = "none"; b.onclick = null; }
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), ms);
+  }
+
+  // Safe clipboard
+  function copyText(txt, msg = "已複製") {
+    function fb() {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = txt; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) { showToast(msg); return; }
+      } catch {}
+      window.prompt("請手動複製：", txt);
+    }
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function" && window.isSecureContext) {
+      navigator.clipboard.writeText(txt).then(() => showToast(msg)).catch(fb);
+    } else fb();
+  }
+
+  // Singleton AudioContext + iOS unlock
+  let audioCtx = null;
+  let audioUnlocked = false;
+  function getAudioCtx() {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    if (!audioCtx) audioCtx = new Ctx();
+    return audioCtx;
+  }
+  function unlockAudio() {
+    if (!STATE.soundOn) return;
+    try {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      if (ctx.state === "suspended") ctx.resume().catch(() => {});
+      if (!audioUnlocked) {
+        const buf = ctx.createBuffer(1, 1, 22050);
+        const src = ctx.createBufferSource();
+        src.buffer = buf; src.connect(ctx.destination);
+        src.start(0);
+        audioUnlocked = true;
+      }
+    } catch {}
+  }
+  function playChime() {
+    if (!STATE.soundOn) return;
+    try {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const fire = () => {
+        const now = ctx.currentTime;
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = "sine"; osc.frequency.value = freq;
+          g.gain.setValueAtTime(0.001, now + i * 0.16);
+          g.gain.exponentialRampToValueAtTime(0.18, now + i * 0.16 + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.16 + 0.36);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(now + i * 0.16);
+          osc.stop(now + i * 0.16 + 0.38);
+        });
+      };
+      if (ctx.state === "suspended") ctx.resume().then(fire).catch(() => {});
+      else fire();
+    } catch {}
+  }
+
+  // Prefs
+  function applyPrefs() {
+    document.documentElement.dataset.theme = STATE.theme;
+    document.documentElement.dataset.size = STATE.largeText ? "large" : "normal";
+    document.getElementById("themeBtn").textContent = STATE.theme === "light" ? "深色模式" : "亮色模式";
+    document.getElementById("sizeBtn").textContent = STATE.largeText ? "標準字體" : "大字體";
+    document.getElementById("soundBtn").textContent = `提示音：${STATE.soundOn ? "開" : "關"}`;
+  }
+  document.getElementById("themeBtn").onclick = () => { STATE.theme = STATE.theme === "light" ? "dark" : "light"; saveState(); applyPrefs(); };
+  document.getElementById("sizeBtn").onclick = () => { STATE.largeText = !STATE.largeText; saveState(); applyPrefs(); };
+  document.getElementById("soundBtn").onclick = () => { STATE.soundOn = !STATE.soundOn; saveState(); applyPrefs(); };
+  document.getElementById("testSoundBtn").onclick = () => {
+    STATE.soundOn = true; applyPrefs(); saveState();
+    unlockAudio(); playChime();
+    showToast("已嘗試播放測試提示音（請確認手機靜音鍵已開）");
+  };
+
+  // URL hash sync
+  function readHash() {
+    const p = new URLSearchParams(location.hash.replace(/^#/, ""));
+    if (VALID_VIEWS.includes(p.get("view"))) STATE.viewMode = p.get("view");
+    if (VALID_MODES.includes(p.get("mode"))) STATE.mode = p.get("mode");
+  }
+  function syncHash() {
+    const p = new URLSearchParams();
+    p.set("view", STATE.viewMode);
+    p.set("mode", STATE.mode);
+    try { history.replaceState(null, "", "#" + p.toString()); } catch {}
+  }
+  readHash();
+  applyPrefs();
+
+  // Drift-proof Countdown Timer + Wake Lock
+  const remaining = {};
+  let runningBlock = null;
+  let timerEndAt = 0;
+  let tickInterval = null;
+  let wakeLock = null;
+
+  async function acquireWakeLock() {
+    const badge = document.getElementById("floatWake");
+    try {
+      if ("wakeLock" in navigator && document.visibilityState === "visible") {
+        wakeLock = await navigator.wakeLock.request("screen");
+        wakeLock.addEventListener("release", () => { badge.style.display = "none"; wakeLock = null; });
+        badge.style.display = "inline-flex";
+      }
+    } catch { badge.style.display = "none"; }
+  }
+  function releaseWakeLock() {
+    document.getElementById("floatWake").style.display = "none";
+    if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
+  }
+  function updateClockDOM(blockId, sec) {
+    const txt = fmtSec(sec);
+    const clk = document.querySelector(`.block[data-bid="${blockId}"] .timer-clock`);
+    if (clk) clk.textContent = txt;
+    if (runningBlock && runningBlock.id === blockId) {
+      document.getElementById("floatClock").textContent = txt;
+    }
+  }
+  function stopTimer(keepRemaining = true) {
+    if (tickInterval) { clearInterval(tickInterval); tickInterval = null; }
+    if (runningBlock) {
+      if (keepRemaining) {
+        remaining[runningBlock.id] = Math.max(0, Math.ceil((timerEndAt - Date.now()) / 1000));
+        updateClockDOM(runningBlock.id, remaining[runningBlock.id]);
+      }
+      const card = document.querySelector(`.block[data-bid="${runningBlock.id}"]`);
+      if (card) {
+        card.classList.remove("is-running");
+        const sb = card.querySelector("[data-act='toggleTimer']");
+        if (sb) sb.textContent = "開始";
+      }
+      runningBlock = null;
+    }
+    timerEndAt = 0;
+    releaseWakeLock();
+    document.getElementById("floatTimer").classList.remove("show");
+  }
+  function checkTimerTick() {
+    if (!runningBlock) return;
+    const left = Math.max(0, Math.ceil((timerEndAt - Date.now()) / 1000));
+    remaining[runningBlock.id] = left;
+    updateClockDOM(runningBlock.id, left);
+    if (left <= 0) {
+      const finishedTitle = runningBlock.title;
+      stopTimer(false);
+      playChime();
+      showToast(`「${finishedTitle}」時間到！準備進入下一節`, "", null, 6000);
+    }
+  }
+  function startTimer(block) {
+    unlockAudio();
+    if (runningBlock && runningBlock.id === block.id) { stopTimer(true); return; }
+    stopTimer(true);
+    if (remaining[block.id] == null || remaining[block.id] <= 0) remaining[block.id] = block.mins * 60;
+    runningBlock = block;
+    timerEndAt = Date.now() + remaining[block.id] * 1000;
+    const card = document.querySelector(`.block[data-bid="${block.id}"]`);
+    if (card) {
+      card.classList.add("is-running");
+      const sb = card.querySelector("[data-act='toggleTimer']");
+      if (sb) sb.textContent = "暫停";
+    }
+    document.getElementById("floatLabel").textContent = block.tag;
+    document.getElementById("floatClock").textContent = fmtSec(remaining[block.id]);
+    document.getElementById("floatTimer").classList.add("show");
+    acquireWakeLock();
+    tickInterval = setInterval(checkTimerTick, 250);
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && runningBlock) {
+      checkTimerTick();
+      if (runningBlock) acquireWakeLock();
+    }
+  });
+  document.getElementById("floatPause").onclick = () => stopTimer(true);
+
+  // Single-path YouTube Nocookie Drawer
+  let playerMode = "idle";
+  let ytPlayer = null;
+  let loadedVid = null;
+  let pendingClip = null;
+  let apiTimer = null;
+  let pollTimer = null;
+  let segHandled = false;
+  let currentClip = null;
+  const ERR_MSG = {
+    2: "影片參數無效，請改喺 YouTube 開啟。",
+    5: "瀏覽器 HTML5 播放器未能載入此片。",
+    100: "影片可能已刪除或設為私人。",
+    101: "影片擁有者停用內嵌播放。",
+    150: "影片擁有者停用內嵌播放。",
+    153: "缺少 HTTP Referer，請使用線上網址或直接於 YouTube 開啟。",
+  };
+  function stopPoll() { if (pollTimer) { clearInterval(pollTimer); pollTimer = null; } }
+  function startPoll() {
+    stopPoll();
+    pollTimer = setInterval(() => {
+      if (playerMode !== "api_ready" || !ytPlayer || !currentClip || typeof ytPlayer.getCurrentTime !== "function") return;
+      const cur = ytPlayer.getCurrentTime();
+      document.getElementById("drTime").textContent = `${fmtSec(cur)} / ${fmtSec(currentClip.m.end)}`;
+      if (!segHandled && cur >= currentClip.m.end) {
+        segHandled = true;
+        if (STATE.loopSeg) { ytPlayer.seekTo(currentClip.m.t, true); segHandled = false; }
+        else if (STATE.autoPause) { ytPlayer.pauseVideo(); showToast(`已到本段終點 ${fmtSec(currentClip.m.end)}，已自動暫停`); }
+      }
+    }, 500);
+  }
+  function showErr(code) {
+    stopPoll();
+    document.getElementById("errTitle").textContent = `無法內嵌播放（代碼 ${code}）`;
+    document.getElementById("errDesc").textContent = ERR_MSG[code] || "播放出錯，請直接於 YouTube 開啟。";
+    document.getElementById("errExt").href = currentClip ? ytUrl(currentClip.v.id, currentClip.m.t) : "#";
+    document.getElementById("playerErr").classList.add("show");
+  }
+  function execPlay(clip) {
+    segHandled = false;
+    if (loadedVid === clip.v.id) { ytPlayer.seekTo(clip.m.t, true); ytPlayer.playVideo(); }
+    else { loadedVid = clip.v.id; ytPlayer.loadVideoById({ videoId: clip.v.id, startSeconds: clip.m.t }); }
+  }
+  function mountFallback(clip) {
+    playerMode = "fallback"; loadedVid = clip.v.id;
+    const endP = (STATE.autoPause && !STATE.loopSeg) ? `&end=${clip.m.end}` : "";
+    const loopP = STATE.loopSeg ? `&loop=1&playlist=${encodeURIComponent(clip.v.id)}` : "";
+    document.getElementById("yt-slot").innerHTML = `<iframe title="${esc(clip.v.title)}" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(clip.v.id)}?start=${clip.m.t}${endP}${loopP}&autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  }
+  function openDrawer(clip) {
+    currentClip = clip; segHandled = false;
+    document.getElementById("playerErr").classList.remove("show");
+    const dr = document.getElementById("videoDrawer");
+    dr.classList.add("open"); dr.setAttribute("aria-hidden", "false");
+    document.getElementById("drHead").textContent = `示範影片：${clip.v.title}`;
+    document.getElementById("drTitle").textContent = clip.label;
+    document.getElementById("drDetail").textContent = `${clip.m.detail} ｜ ${clip.v.date} · 講解：${clip.v.speaker}`;
+    document.getElementById("drTime").textContent = `${fmtSec(clip.m.t)} → ${fmtSec(clip.m.end)}`;
+    const ext = document.getElementById("drExt");
+    ext.href = ytUrl(clip.v.id, clip.m.t);
+    ext.textContent = `喺 YouTube 開啟 (${fmtSec(clip.m.t)})`;
+    document.querySelectorAll(".chip[data-rk]").forEach(el => {
+      el.classList.toggle("is-playing", el.dataset.rk === `${clip.v.idx}:${clip.m.mid}`);
+    });
+    if (playerMode === "api_ready" && ytPlayer) execPlay(clip);
+    else if (playerMode === "fallback") mountFallback(clip);
+    else if (playerMode === "api_loading") pendingClip = clip;
+    else {
+      playerMode = "api_loading"; pendingClip = clip;
+      apiTimer = setTimeout(() => {
+        if (playerMode === "api_loading") { mountFallback(pendingClip || clip); pendingClip = null; }
+      }, 4500);
+      window.onYouTubeIframeAPIReady = () => {
+        if (playerMode !== "api_loading") return;
+        clearTimeout(apiTimer);
+        const first = pendingClip || clip; pendingClip = null; loadedVid = first.v.id;
+        ytPlayer = new YT.Player("yt-slot", {
+          host: "https://www.youtube-nocookie.com",
+          videoId: first.v.id,
+          playerVars: { start: first.m.t, rel: 0, playsinline: 1, origin: location.protocol.startsWith("http") ? location.origin : undefined },
+          events: {
+            onReady: () => { playerMode = "api_ready"; const tgt = pendingClip || first; pendingClip = null; execPlay(tgt); },
+            onStateChange: (ev) => { if (ev.data === YT.PlayerState.PLAYING) startPoll(); else stopPoll(); },
+            onError: (ev) => showErr(ev.data),
+          },
+        });
+      };
+      const s = document.createElement("script");
+      s.src = "https://www.youtube.com/iframe_api";
+      s.onerror = () => { if (playerMode === "api_loading") { clearTimeout(apiTimer); mountFallback(pendingClip || clip); pendingClip = null; } };
+      document.head.appendChild(s);
+    }
+  }
+  document.getElementById("drClose").onclick = () => {
+    const dr = document.getElementById("videoDrawer");
+    dr.classList.remove("open"); dr.setAttribute("aria-hidden", "true");
+    stopPoll();
+    if (playerMode === "api_ready" && ytPlayer && typeof ytPlayer.pauseVideo === "function") ytPlayer.pauseVideo();
+  };
+  document.getElementById("drReplay").onclick = () => { if (currentClip) openDrawer(currentClip); };
+  const optAP = document.getElementById("optAutoPause"), optLP = document.getElementById("optLoop");
+  optAP.checked = !!STATE.autoPause; optLP.checked = !!STATE.loopSeg;
+  optAP.onchange = () => { STATE.autoPause = optAP.checked; saveState(); };
+  optLP.onchange = () => { STATE.loopSeg = optLP.checked; saveState(); };
+
+  // View Tablist (ARIA + Keyboard nav)
+  const viewTabs = Array.from(document.querySelectorAll("#viewTablist [role='tab']"));
+  function syncViewMode(focusTab = false) {
+    document.body.dataset.view = STATE.viewMode;
+    viewTabs.forEach(tab => {
+      const sel = tab.dataset.view === STATE.viewMode;
+      tab.setAttribute("aria-selected", String(sel));
+      tab.tabIndex = sel ? 0 : -1;
+      if (sel && focusTab) tab.focus();
+    });
+    document.getElementById("mainPanel").setAttribute("aria-labelledby", `vtab-${STATE.viewMode}`);
+    if (STATE.viewMode === "prep") stopTimer(true);
+    updateProgress();
+  }
+  viewTabs.forEach((tab, idx) => {
+    tab.onclick = () => { STATE.viewMode = tab.dataset.view; saveState(); syncViewMode(false); syncHash(); };
+    tab.onkeydown = (e) => {
+      let next = -1;
+      if (e.key === "ArrowRight") next = (idx + 1) % viewTabs.length;
+      else if (e.key === "ArrowLeft") next = (idx - 1 + viewTabs.length) % viewTabs.length;
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = viewTabs.length - 1;
+      if (next >= 0) {
+        e.preventDefault();
+        STATE.viewMode = viewTabs[next].dataset.view;
+        saveState(); syncViewMode(true); syncHash();
+      }
+    };
+  });
+
+  // 4 Context Modes
+  function syncModeButtons() {
+    document.querySelectorAll("#modeSeg button").forEach(b => {
+      b.setAttribute("aria-pressed", String(b.dataset.mode === STATE.mode));
+    });
+    document.getElementById("activeModeBadge").textContent = MODE_LABEL[STATE.mode];
+  }
+  document.querySelectorAll("#modeSeg button").forEach(b => {
+    b.onclick = () => { STATE.mode = b.dataset.mode; saveState(); syncModeButtons(); renderBlocks(); syncHash(); };
+  });
+
+  // Render Section 1: 10-min prep
+  function updatePrepProgress() {
+    const ids = [...D.prepHighlights.map(h => h.id), ...D.prepChecks.map(c => c.id)];
+    const done = ids.filter(id => Boolean(STATE.prepDone[id])).length;
+    const pct = Math.round((done / ids.length) * 100);
+    document.getElementById("prepBadge").textContent = `預習進度 ${done} / ${ids.length}`;
+    document.getElementById("prepProgText").textContent = `已完成 ${done} / ${ids.length} 項課前準備`;
+    document.getElementById("prepProgPct").textContent = `${pct}%`;
+    document.getElementById("prepProgFill").style.width = `${pct}%`;
+  }
+  function renderPrep() {
+    const hg = document.getElementById("prepHighlights");
+    hg.innerHTML = "";
+    D.prepHighlights.forEach(h => {
+      const done = Boolean(STATE.prepDone[h.id]);
+      const tile = document.createElement("div");
+      tile.className = "prep-tile" + (done ? " is-done" : "");
+      tile.innerHTML = `
+        <label class="prep-tile-head">
+          <input type="checkbox" ${done ? "checked" : ""} />
+          <span>${esc(h.pillar)}</span>
+        </label>
+        <p class="prep-tile-desc">${esc(h.desc)}</p>
+        <div class="chips" style="margin-top:auto;"></div>
+      `;
+      const inp = tile.querySelector("input");
+      inp.onchange = () => {
+        STATE.prepDone[h.id] = inp.checked;
+        tile.classList.toggle("is-done", inp.checked);
+        saveState(); updatePrepProgress();
+      };
+      const ch = tile.querySelector(".chips");
+      h.clips.forEach(r => {
+        const clip = resolveRef(r);
+        if (!clip) return;
+        const btn = document.createElement("button");
+        btn.type = "button"; btn.className = "chip";
+        btn.dataset.rk = `${clip.v.idx}:${clip.m.mid}`;
+        btn.innerHTML = `<span class="ts">${fmtSec(clip.m.t)}</span><span>${esc(clip.label)}</span>`;
+        btn.onclick = () => openDrawer(clip);
+        ch.appendChild(btn);
+      });
+      hg.appendChild(tile);
+    });
+
+    const ck = document.getElementById("prepChecks");
+    ck.innerHTML = "";
+    D.prepChecks.forEach(c => {
+      const done = Boolean(STATE.prepDone[c.id]);
+      const row = document.createElement("label");
+      row.className = "prep-check-row" + (done ? " is-done" : "");
+      row.innerHTML = `<input type="checkbox" ${done ? "checked" : ""} /><span>${esc(c.label)}</span>`;
+      const inp = row.querySelector("input");
+      inp.onchange = () => {
+        STATE.prepDone[c.id] = inp.checked;
+        row.classList.toggle("is-done", inp.checked);
+        saveState(); updatePrepProgress();
+      };
+      ck.appendChild(row);
+    });
+    updatePrepProgress();
+  }
+
+  // Render Section 3: Glossary & Hard Metrics
+  function renderStatic() {
+    const gg = document.getElementById("glossaryGrid");
+    gg.innerHTML = D.glossary.map(g => `<div class="gloss-item"><strong>${esc(g.term)}</strong><span>${esc(g.def)}</span></div>`).join("");
+    document.getElementById("hardMetricsList").innerHTML = D.meta.hardMetrics.map(x => `<li>${esc(x)}</li>`).join("");
+  }
+
+  // Gate helpers
+  function getEffectiveRatio(gate) {
+    if (gate.type === "ratio" && STATE.mode === "1p_wall" && gate.wallLabel) {
+      return { label: gate.wallLabel, targetNum: gate.wallTargetNum, targetDen: gate.wallTargetDen };
+    }
+    return { label: gate.label, targetNum: gate.targetNum, targetDen: gate.targetDen };
+  }
+  function isGatePassed(b) {
+    const g = b.gate;
+    if (g.type === "ratio") {
+      const eg = getEffectiveRatio(g);
+      const c = STATE.counts[b.id] || { ok: 0, miss: 0 };
+      const t = c.ok + c.miss;
+      return t >= eg.targetDen && (c.ok / t) >= (eg.targetNum / eg.targetDen);
+    }
+    if (g.type === "games") {
+      const arr = Array.isArray(STATE.games[b.id]) ? STATE.games[b.id] : [];
+      return arr.filter(Boolean).length >= g.targetNum;
+    }
+    if (g.type === "check") return Boolean(STATE.checks[b.id]);
+    return false;
+  }
+  function gateSummaryText(b) {
+    const g = b.gate;
+    if (g.type === "ratio") {
+      const eg = getEffectiveRatio(g);
+      const c = STATE.counts[b.id] || { ok: 0, miss: 0 };
+      const t = c.ok + c.miss;
+      return t > 0 ? `${c.ok}/${t}（${Math.round(c.ok / t * 100)}%）` : `未計（目標 ${eg.targetNum}/${eg.targetDen}）`;
+    }
+    if (g.type === "games") {
+      const arr = Array.isArray(STATE.games[b.id]) ? STATE.games[b.id] : [];
+      return `${arr.filter(Boolean).length}/${g.items.length} 達標`;
+    }
+    if (g.type === "check") return STATE.checks[b.id] ? "已完成" : "未完成";
+    return "—";
+  }
+
+  function updateProgress() {
+    document.getElementById("sessionDateLbl").textContent = STATE.sessionDate;
+    const totalMins = D.blocks.reduce((s, b) => s + b.mins, 0);
+    if (STATE.viewMode === "prep") {
+      const pDone = D.blocks.filter(b => Boolean(STATE.prepBlocks[b.id]));
+      const pMins = pDone.reduce((s, b) => s + b.mins, 0);
+      const pct = Math.round((pDone.length / D.blocks.length) * 100);
+      document.getElementById("progText").textContent = `已預習 ${pDone.length} / ${D.blocks.length} 節課堂內容`;
+      document.getElementById("progMins").textContent = `${pMins} / ${totalMins} 分鐘流程（${pct}%）`;
+      document.getElementById("progFill").style.width = `${pct}%`;
+    } else {
+      const doneBlocks = D.blocks.filter(b => Boolean(STATE.done[b.id]));
+      const doneMins = doneBlocks.reduce((s, b) => s + b.mins, 0);
+      const passedGates = D.blocks.filter(b => isGatePassed(b)).length;
+      const pct = Math.round((doneMins / totalMins) * 100);
+      document.getElementById("progText").textContent = `已完成 ${doneBlocks.length} / ${D.blocks.length} 節 · 門檻達標 ${passedGates} / ${D.blocks.length}`;
+      document.getElementById("progMins").textContent = `${doneMins} / ${totalMins} 分實打（${pct}%）`;
+      document.getElementById("progFill").style.width = `${pct}%`;
+    }
+  }
+
+  function buildSummaryText() {
+    const lines = [`【${STATE.sessionDate} Reset & Drop 訓練總結】（${MODE_LABEL[STATE.mode]}）`];
+    D.blocks.forEach((b, i) => {
+      lines.push(`${i + 1}. ${b.title}：${STATE.done[b.id] ? "已完成" : "未勾選"}｜${gateSummaryText(b)}`);
+    });
+    if (STATE.logs.length) {
+      const l = STATE.logs[0];
+      lines.push(`復盤焦點：${l.focus}｜失誤：${l.miss || "—"}｜下次口令：${l.cue || "—"}`);
+    }
+    return lines.join("\n");
+  }
+
+  function archiveAndStartNewSession() {
+    const prevDate = STATE.sessionDate;
+    const prevSnap = { done: { ...STATE.done }, counts: JSON.parse(JSON.stringify(STATE.counts)), games: JSON.parse(JSON.stringify(STATE.games)), checks: { ...STATE.checks } };
+    const entry = {
+      id: `sess_${Date.now()}`,
+      date: STATE.sessionDate,
+      mode: STATE.mode,
+      doneCount: D.blocks.filter(b => Boolean(STATE.done[b.id])).length,
+      totalBlocks: D.blocks.length,
+      passedGates: D.blocks.filter(b => isGatePassed(b)).length,
+      totalGates: D.blocks.length,
+      summaryText: buildSummaryText(),
+    };
+    const hasProgress = entry.doneCount > 0 || entry.passedGates > 0 ||
+      D.blocks.some(b => (STATE.counts[b.id]?.ok || 0) + (STATE.counts[b.id]?.miss || 0) > 0);
+    if (hasProgress) {
+      STATE.history.unshift(entry);
+      STATE.history = STATE.history.slice(0, 50);
+    }
+    STATE.done = {}; STATE.counts = {}; STATE.games = {}; STATE.checks = {};
+    D.blocks.forEach(b => { remaining[b.id] = b.mins * 60; });
+    STATE.sessionDate = todayStr();
+    stopTimer(false);
+    saveState(); renderBlocks(); renderHistory();
+    showToast(hasProgress ? "已歸檔本堂並開始新一堂" : "已重設並開始新一堂", "復原", () => {
+      if (hasProgress) STATE.history = STATE.history.filter(h => h.id !== entry.id);
+      STATE.sessionDate = prevDate;
+      STATE.done = prevSnap.done; STATE.counts = prevSnap.counts; STATE.games = prevSnap.games; STATE.checks = prevSnap.checks;
+      saveState(); renderBlocks(); renderHistory();
+    }, 5000);
+  }
+
+  // Render Section 4: 9 blocks
+  function renderBlocks() {
+    const wrap = document.getElementById("blocksWrap");
+    wrap.innerHTML = "";
+    const modeLabel = MODE_LABEL[STATE.mode];
+    D.blocks.forEach((b, idx) => {
+      if (remaining[b.id] == null) remaining[b.id] = b.mins * 60;
+      const isRun = Boolean(runningBlock && runningBlock.id === b.id);
+      const isPrepChecked = Boolean(STATE.prepBlocks[b.id]);
+      const isCourtDone = Boolean(STATE.done[b.id]);
+      const art = document.createElement("article");
+      art.className = "block" + (isCourtDone && STATE.viewMode === "court" ? " is-done" : "") + (isPrepChecked && STATE.viewMode === "prep" ? " is-done" : "") + (isRun ? " is-running" : "");
+      art.dataset.bid = b.id;
+
+      art.innerHTML = `
+        <div class="block-head">
+          <div class="block-title-row">
+            <label class="done-check prep-only ${isPrepChecked ? "checked" : ""}">
+              <input type="checkbox" data-chk="prep" ${isPrepChecked ? "checked" : ""} />
+              <span>我已預習</span>
+            </label>
+            <label class="done-check court-only ${isCourtDone ? "checked" : ""}">
+              <input type="checkbox" data-chk="court" ${isCourtDone ? "checked" : ""} />
+              <span>完成</span>
+            </label>
+            <div>
+              <h3>${idx + 1}. ${esc(b.title)}</h3>
+              <div class="block-tags">
+                <span class="badge blue">${esc(b.tag)}</span>
+                <span class="badge">${b.mins} 分鐘</span>
+              </div>
+            </div>
+          </div>
+          <div class="timer-box court-only">
+            <span class="timer-clock">${fmtSec(remaining[b.id])}</span>
+            <button type="button" class="btn sm primary" data-act="toggleTimer">${isRun ? "暫停" : "開始"}</button>
+            <button type="button" class="btn sm" data-act="add1m">+1分</button>
+            <button type="button" class="btn sm" data-act="resetTimer">重設</button>
+          </div>
+        </div>
+        <div class="cue-strip">口令：${esc(b.cue)}</div>
+        <div class="drill-body"><strong>${esc(modeLabel)}做法：</strong>${esc(b.modes[STATE.mode])}</div>
+        <div class="drill-why">WHY：${esc(b.why)}</div>
+        <div class="observe-box prep-only"><strong>課堂達標觀察點：</strong>${esc(b.observe)}</div>
+        <div class="gate-panel court-only" data-gatebox></div>
+        <div class="chips"></div>
+      `;
+
+      // Prep lightweight checkbox
+      const prepLab = art.querySelector(".done-check.prep-only");
+      const prepInp = art.querySelector("input[data-chk='prep']");
+      prepInp.onchange = () => {
+        STATE.prepBlocks[b.id] = prepInp.checked;
+        prepLab.classList.toggle("checked", prepInp.checked);
+        art.classList.toggle("is-done", STATE.viewMode === "prep" && prepInp.checked);
+        saveState(); updateProgress();
+      };
+
+      // Court done checkbox
+      const courtLab = art.querySelector(".done-check.court-only");
+      const courtInp = art.querySelector("input[data-chk='court']");
+      courtInp.onchange = () => {
+        STATE.done[b.id] = courtInp.checked;
+        courtLab.classList.toggle("checked", courtInp.checked);
+        art.classList.toggle("is-done", STATE.viewMode === "court" && courtInp.checked);
+        saveState(); updateProgress();
+      };
+
+      // Timer handlers
+      art.querySelector("[data-act='toggleTimer']").onclick = () => startTimer(b);
+      art.querySelector("[data-act='add1m']").onclick = () => {
+        if (runningBlock && runningBlock.id === b.id) {
+          timerEndAt += 60000;
+          remaining[b.id] = Math.max(0, Math.ceil((timerEndAt - Date.now()) / 1000));
+        } else {
+          remaining[b.id] = (remaining[b.id] ?? b.mins * 60) + 60;
+        }
+        updateClockDOM(b.id, remaining[b.id]);
+      };
+      art.querySelector("[data-act='resetTimer']").onclick = () => {
+        if (runningBlock && runningBlock.id === b.id) stopTimer(false);
+        remaining[b.id] = b.mins * 60;
+        updateClockDOM(b.id, remaining[b.id]);
+      };
+
+      // Gate panel (court mode only)
+      const gp = art.querySelector("[data-gatebox]");
+      const g = b.gate;
+      if (g.type === "ratio") {
+        const eg = getEffectiveRatio(g);
+        gp.innerHTML = `
+          <div class="gate-top">
+            <span>過關門檻：${esc(eg.label)}</span>
+            <span class="gate-score"></span>
+          </div>
+          <div class="gate-btns">
+            <button type="button" class="btn big success grow" data-act="addOk">+1 成功</button>
+            <button type="button" class="btn sm" data-act="subOk" aria-label="成功減一">-1 成功</button>
+            <button type="button" class="btn big grow danger" data-act="addMiss">+1 失誤</button>
+            <button type="button" class="btn sm" data-act="subMiss" aria-label="失誤減一">-1 失誤</button>
+            <button type="button" class="btn sm" data-act="resetCnt">清零</button>
+          </div>
+        `;
+        const gs = gp.querySelector(".gate-score");
+        const syncCnt = () => {
+          const c = STATE.counts[b.id] || { ok: 0, miss: 0 };
+          const t = c.ok + c.miss;
+          const pct = t > 0 ? Math.round((c.ok / t) * 100) : 0;
+          const ok = t >= eg.targetDen && (c.ok / t) >= (eg.targetNum / eg.targetDen);
+          gp.classList.toggle("passed", ok);
+          gs.textContent = t === 0 ? `未計數（目標 ${eg.targetNum}/${eg.targetDen}）`
+            : `${c.ok} / ${t}（${pct}%）${t < eg.targetDen ? ` · 差 ${eg.targetDen - t} 次` : (ok ? " · 已達標" : " · 未達標")}`;
+          updateProgress();
+        };
+        syncCnt();
+        const mod = (field, delta) => {
+          const c = STATE.counts[b.id] || { ok: 0, miss: 0 };
+          c[field] = Math.max(0, c[field] + delta);
+          STATE.counts[b.id] = c; saveState(); syncCnt();
+        };
+        gp.querySelector("[data-act='addOk']").onclick = () => mod("ok", 1);
+        gp.querySelector("[data-act='subOk']").onclick = () => mod("ok", -1);
+        gp.querySelector("[data-act='addMiss']").onclick = () => mod("miss", 1);
+        gp.querySelector("[data-act='subMiss']").onclick = () => mod("miss", -1);
+        gp.querySelector("[data-act='resetCnt']").onclick = () => { STATE.counts[b.id] = { ok: 0, miss: 0 }; saveState(); syncCnt(); };
+      } else if (g.type === "games") {
+        if (!Array.isArray(STATE.games[b.id]) || STATE.games[b.id].length !== g.items.length) {
+          STATE.games[b.id] = g.items.map((_, i) => Boolean(STATE.games[b.id]?.[i]));
+        }
+        gp.innerHTML = `<div class="gate-top"><span>${esc(g.label)}</span><span class="gate-score"></span></div><div class="game-pills"></div>`;
+        const pills = gp.querySelector(".game-pills");
+        const gs = gp.querySelector(".gate-score");
+        const syncGames = () => {
+          const arr = STATE.games[b.id];
+          const n = arr.filter(Boolean).length;
+          const ok = n >= g.targetNum;
+          gp.classList.toggle("passed", ok);
+          gs.textContent = `${n} / ${g.items.length}（需 ≥ ${g.targetNum}）${ok ? " · 已達標" : ""}`;
+          updateProgress();
+        };
+        g.items.forEach((lbl, i) => {
+          const lab = document.createElement("label");
+          lab.className = "game-pill" + (STATE.games[b.id][i] ? " checked" : "");
+          const inp = document.createElement("input");
+          inp.type = "checkbox"; inp.checked = Boolean(STATE.games[b.id][i]);
+          inp.onchange = () => {
+            STATE.games[b.id][i] = inp.checked;
+            lab.classList.toggle("checked", inp.checked);
+            saveState(); syncGames();
+          };
+          const sp = document.createElement("span"); sp.textContent = lbl;
+          lab.appendChild(inp); lab.appendChild(sp);
+          pills.appendChild(lab);
+        });
+        syncGames();
+      } else if (g.type === "check") {
+        const checked = Boolean(STATE.checks[b.id]);
+        gp.classList.toggle("passed", checked);
+        gp.innerHTML = `<label class="game-pill ${checked ? "checked" : ""}" style="width:100%;justify-content:flex-start;"><input type="checkbox" ${checked ? "checked" : ""} /><span>檢核：${esc(g.label)}</span></label>`;
+        const lab = gp.querySelector("label"), inp = gp.querySelector("input");
+        inp.onchange = () => {
+          STATE.checks[b.id] = inp.checked;
+          lab.classList.toggle("checked", inp.checked);
+          gp.classList.toggle("passed", inp.checked);
+          saveState(); updateProgress();
+        };
+      }
+
+      // Demo video chips
+      const ch = art.querySelector(".chips");
+      b.clips.forEach(r => {
+        const clip = resolveRef(r);
+        if (!clip) return;
+        const btn = document.createElement("button");
+        btn.type = "button"; btn.className = "chip";
+        btn.dataset.rk = `${clip.v.idx}:${clip.m.mid}`;
+        btn.innerHTML = `<span class="ts">${fmtSec(clip.m.t)}</span><span>${esc(clip.label)}</span>`;
+        btn.onclick = () => openDrawer(clip);
+        ch.appendChild(btn);
+      });
+
+      wrap.appendChild(art);
+    });
+    updateProgress();
+  }
+
+  // Section 5A: Pre-class self-diagnostic form
+  function syncDiagForm() {
+    document.getElementById("diagMiss").value = STATE.diag.miss || "";
+    document.getElementById("diagGoal").value = STATE.diag.goal || "";
+    document.getElementById("diagQuestion").value = STATE.diag.question || "";
+  }
+  function saveDiagFromForm(toastMsg = "") {
+    STATE.diag = {
+      miss: document.getElementById("diagMiss").value,
+      goal: document.getElementById("diagGoal").value.trim(),
+      question: document.getElementById("diagQuestion").value.trim(),
+    };
+    saveState();
+    if (toastMsg) showToast(toastMsg);
+  }
+  document.getElementById("diagMiss").onchange = () => saveDiagFromForm();
+  document.getElementById("diagGoal").oninput = () => saveDiagFromForm();
+  document.getElementById("diagQuestion").oninput = () => saveDiagFromForm();
+  document.getElementById("diagSaveBtn").onclick = () => {
+    saveDiagFromForm("已儲存課前診斷（只存於你部裝置）");
+  };
+  document.getElementById("diagCopyBtn").onclick = () => {
+    saveDiagFromForm();
+    const prepIds = [...D.prepHighlights.map(h => h.id), ...D.prepChecks.map(c => c.id)];
+    const pDone = prepIds.filter(id => Boolean(STATE.prepDone[id])).length;
+    const bDone = D.blocks.filter(b => Boolean(STATE.prepBlocks[b.id])).length;
+    const txt = [
+      `【Reset & Drop 課前備課卡】${todayStr()}`,
+      `預習進度：重點 ${pDone}/${prepIds.length} 項 · 課堂流程 ${bDone}/${D.blocks.length} 節`,
+      `WHY｜最常失誤方向：${STATE.diag.miss || "未選擇"}`,
+      `HOW｜今堂最想帶走 1 項動作：${STATE.diag.goal || "未填寫"}`,
+      `TRANSFER｜想問教練嘅 1 條問題：${STATE.diag.question || "未填寫"}`,
+    ].join("\n");
+    copyText(txt, "已複製課前備課卡（可貼給教練或自存）");
+  };
+
+  // Summary & New Session
+  document.getElementById("copySummaryBtn").onclick = () => copyText(buildSummaryText(), "已複製今日訓練總結");
+  document.getElementById("newSessionTopBtn").onclick = archiveAndStartNewSession;
+  document.getElementById("newSessionBottomBtn").onclick = archiveAndStartNewSession;
+
+  // Post-class logs
+  function renderLogs() {
+    document.getElementById("logCountBadge").textContent = `${STATE.logs.length} 條`;
+    const el = document.getElementById("logList");
+    if (!STATE.logs.length) { el.innerHTML = `<div style="color:var(--muted);font-size:0.86em;">暫無復盤紀錄。</div>`; return; }
+    el.innerHTML = "";
+    STATE.logs.forEach((it, idx) => {
+      const r = document.createElement("div"); r.className = "log-item";
+      r.innerHTML = `<div><strong>${esc(it.date)}</strong>｜${esc(it.focus)}<div style="color:var(--muted);font-size:0.85em;">失誤：${esc(it.miss || "未填")} ｜ 下次口令：${esc(it.cue || "—")}</div></div>`;
+      const del = document.createElement("button"); del.type = "button"; del.className = "btn sm"; del.style.color = "var(--red)"; del.textContent = "刪除";
+      del.onclick = () => {
+        const rm = STATE.logs.splice(idx, 1)[0]; saveState(); renderLogs();
+        showToast("已刪除復盤", "復原", () => { STATE.logs.splice(idx, 0, rm); saveState(); renderLogs(); }, 5000);
+      };
+      r.appendChild(del); el.appendChild(r);
+    });
+  }
+  document.getElementById("logSaveBtn").onclick = () => {
+    const focus = document.getElementById("logFocus").value.trim();
+    const miss = document.getElementById("logMiss").value;
+    const cue = document.getElementById("logCue").value.trim();
+    if (!focus && !cue) { showToast("請至少填寫焦點或口令"); return; }
+    STATE.logs.unshift({ id: `dl_${Date.now()}`, date: todayStr(), focus: focus || "Reset & Drop", miss, cue });
+    saveState();
+    document.getElementById("logFocus").value = ""; document.getElementById("logMiss").value = ""; document.getElementById("logCue").value = "";
+    renderLogs(); showToast("已儲存復盤");
+  };
+  document.getElementById("logCopyLastBtn").onclick = () => {
+    if (!STATE.logs.length) { showToast("暫無復盤可複製"); return; }
+    const l = STATE.logs[0];
+    copyText(`日期：${l.date}\n1. 今日唯一焦點：${l.focus}\n2. 最常犯失誤方向：${l.miss}\n3. 下次唯一修正口令：${l.cue}`, "已複製最近 1 條復盤");
+  };
+
+  // History list
+  function renderHistory() {
+    document.getElementById("historyCount").textContent = `${STATE.history.length} 堂`;
+    const box = document.getElementById("historyList");
+    if (!STATE.history.length) {
+      box.innerHTML = `<div style="color:var(--muted);font-size:0.86em;">暫無已歸檔堂次。切換至「課堂／自練計時」並按「開始新一堂（歸檔本堂）」即可保留紀錄。</div>`;
+      return;
+    }
+    box.innerHTML = "";
+    STATE.history.forEach((h, idx) => {
+      const pct = h.totalGates > 0 ? Math.round((h.passedGates / h.totalGates) * 100) : 0;
+      const row = document.createElement("div"); row.className = "log-item";
+      row.innerHTML = `<div><strong>${esc(h.date)}</strong>｜${esc(MODE_LABEL[h.mode] || h.mode)}<div style="color:var(--muted);font-size:0.85em;">完成 ${h.doneCount}/${h.totalBlocks} 節 · 門檻達標 ${h.passedGates}/${h.totalGates}（${pct}%）</div></div>`;
+      const acts = document.createElement("div"); acts.style.display = "flex"; acts.style.gap = "6px"; acts.style.flexShrink = "0";
+      const cp = document.createElement("button"); cp.type = "button"; cp.className = "btn sm"; cp.textContent = "複製";
+      cp.onclick = () => copyText(h.summaryText || `${h.date} Reset & Drop`, "已複製該堂總結");
+      const del = document.createElement("button"); del.type = "button"; del.className = "btn sm"; del.style.color = "var(--red)"; del.textContent = "刪除";
+      del.onclick = () => {
+        const rm = STATE.history.splice(idx, 1)[0]; saveState(); renderHistory();
+        showToast("已刪除歷史堂次", "復原", () => { STATE.history.splice(idx, 0, rm); saveState(); renderHistory(); }, 5000);
+      };
+      acts.appendChild(cp); acts.appendChild(del); row.appendChild(acts); box.appendChild(row);
+    });
+  }
+
+  // Backup Export / Strict Import (2MB cap)
+  document.getElementById("exportBtn").onclick = () => {
+    const blob = new Blob([JSON.stringify(STATE, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href = url; a.download = `pb-reset-drop-prep-backup-${todayStr()}.json`;
+    a.click(); URL.revokeObjectURL(url); showToast("已匯出預習與自練紀錄 JSON");
+  };
+  document.getElementById("importFile").onchange = (ev) => {
+    const f = ev.target.files?.[0]; if (!f) return;
+    if (f.size > 2 * 1024 * 1024) { showToast("匯入失敗：檔案超過 2MB"); ev.target.value = ""; return; }
+    const rd = new FileReader();
+    rd.onload = () => {
+      try {
+        const parsed = JSON.parse(String(rd.result));
+        STATE = sanitizeImportedState(parsed);
+        saveState(); applyPrefs(); syncViewMode(false); syncModeButtons(); renderPrep(); renderBlocks(); syncDiagForm(); renderLogs(); renderHistory(); syncHash();
+        showToast("已通過格式校驗並還原備份");
+      } catch (e) {
+        showToast(`匯入失敗：${e && e.message ? e.message : "JSON 格式無效"}`);
+      }
+      ev.target.value = "";
+    };
+    rd.readAsText(f);
+  };
+
+  renderStatic();
+  syncViewMode(false);
+  syncModeButtons();
+  renderPrep();
+  renderBlocks();
+  syncDiagForm();
+  renderLogs();
+  renderHistory();
+})();
+</script>
+</body>
+</html>
